@@ -434,6 +434,20 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise">15.10.1. Exercise</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#homework">15.11. Homework</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-1-a-song-class-do-1-or-2">15.11.1. Problem 1: a Song class (do 1 or 2)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-2-a-movie-class-do-1-or-2">15.11.2. Problem 2: a Movie class (do 1 or 2)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-3-subtracting-time-objects">15.11.3. Problem 3: subtracting Time objects</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-4-debug-player">15.11.4. Problem 4: debug Player</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-5-reflection">15.11.5. Problem 5: reflection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-check">15.11.6. Time check</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extra-credit-adding-seconds-with">15.12. Extra credit: adding seconds with +</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finished-copy-your-work">15.12.1. Finished? Copy your work</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#or-if-your-teacher-asks-save-your-homework-for-submission">15.12.2. OR, if your teacher asks, save your homework for submission</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -445,10 +459,65 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <p>You can order print and ebook versions of <em>Think Python 3e</em> from
-<a class="reference external" href="https://bookshop.org/a/98697/9781098155438">Bookshop.org</a> and
-<a class="reference external" href="https://www.amazon.com/_/dp/1098155432?smid=ATVPDKIKX0DER&amp;amp;_encoding=UTF8&amp;amp;tag=oreilly20-20&amp;amp;_encoding=UTF8&amp;amp;tag=greenteapre01-20&amp;amp;linkCode=ur2&amp;amp;linkId=e2a529f94920295d27ec8a06e757dc7c&amp;amp;camp=1789&amp;amp;creative=9325">Amazon</a>.</p>
-<div class="cell docutils container">
+  <!-- apcsp:begin type="note" chapter="15" -->
+<p><strong>Other Ways to open this chapter:</strong>
+<a class="reference external" href="https://python.porttack.com/jupyterlite-03e83c929b/notebooks/index.html?path=Chapter15-Classes-and-Methods.ipynb">JupyterLite</a> |
+<a class="reference external" href="https://colab.research.google.com/github/porttack/working-in-python/blob/v3/chapters/chap15.ipynb">Colab</a> |
+<a class="reference external" href="https://python.porttack.com/chap15.html?readonly">Read Only</a> |
+<a href="https://python.porttack.com/_sources/chap15.ipynb" download="chap15.ipynb">Download</a></p>
+<!-- apcsp:end --><!-- apcsp:begin type="note" chapter="15" -->
+<p id="chap15-jupyterlite-note"><em>Ignore this cell — used when running JupyterLite.</em></p>
+<style>
+#pst-secondary-sidebar { display: none !important; }
+#chap15-jupyterlite-pane {
+  display: none;
+  height: 600px;
+  background: #fff;
+  overflow: hidden;
+}
+#chap15-jupyterlite-pane iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+</style>
+<div id="chap15-jupyterlite-pane">
+<iframe src="jupyterlite-03e83c929b/notebooks/index.html?path=Chapter15-Classes-and-Methods.ipynb"></iframe>
+</div>
+<script>
+(function () {
+  var note = document.getElementById("chap15-jupyterlite-note");
+  var pane = document.getElementById("chap15-jupyterlite-pane");
+  if (!pane) return;
+  if (new URLSearchParams(location.search).has("readonly")) {
+    pane.style.display = "none";
+    if (note) note.style.display = "none";
+    return;
+  }
+  var sidebar = document.getElementById("pst-primary-sidebar");
+  if (!sidebar) return;
+  // Only take over the viewport when running inside the Sphinx book site,
+  // where the primary sidebar this pane is docked next to actually exists.
+  // height:auto (rather than the 600px stylesheet fallback, which only
+  // exists for contexts where this script never runs, e.g. viewing the raw
+  // notebook in VS Code) lets top+bottom determine the height, so the pane
+  // fills the whole right side, not a fixed 600px slice of it.
+  pane.style.display = "block";
+  pane.style.position = "fixed";
+  pane.style.top = "0";
+  pane.style.right = "0";
+  pane.style.bottom = "0";
+  pane.style.height = "auto";
+  pane.style.zIndex = "2000";
+  function positionPane() {
+    pane.style.left = sidebar.getBoundingClientRect().right + "px";
+  }
+  new ResizeObserver(positionPane).observe(sidebar);
+  positionPane();
+})();
+</script>
+<!-- apcsp:end --><div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">os.path</span><span class="w"> </span><span class="kn">import</span> <span class="n">basename</span><span class="p">,</span> <span class="n">exists</span>
 
@@ -493,6 +562,7 @@ We can make the connection explicit by rewriting a function as a <strong>method<
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Represents the time of day.&quot;&quot;&quot;</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">print_time</span><span class="p">(</span><span class="n">time</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Print a Time object as hh:mm:ss.&quot;&quot;&quot;</span>
     <span class="n">s</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">hour</span><span class="si">:</span><span class="s1">02d</span><span class="si">}</span><span class="s1">:</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">minute</span><span class="si">:</span><span class="s1">02d</span><span class="si">}</span><span class="s1">:</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">second</span><span class="si">:</span><span class="s1">02d</span><span class="si">}</span><span class="s1">&#39;</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
 </pre></div>
@@ -510,6 +580,7 @@ This change is not necessary, but it is conventional for the first parameter of 
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Represents the time of day.&quot;&quot;&quot;</span>    
 
     <span class="k">def</span><span class="w"> </span><span class="nf">print_time</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Print a Time object as hh:mm:ss.&quot;&quot;&quot;</span>
         <span class="n">s</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">hour</span><span class="si">:</span><span class="s1">02d</span><span class="si">}</span><span class="s1">:</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">minute</span><span class="si">:</span><span class="s1">02d</span><span class="si">}</span><span class="s1">:</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">second</span><span class="si">:</span><span class="s1">02d</span><span class="si">}</span><span class="s1">&#39;</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
 </pre></div>
@@ -521,6 +592,7 @@ Here’s the function we’ll use to make a <code class="docutils literal notran
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">make_time</span><span class="p">(</span><span class="n">hour</span><span class="p">,</span> <span class="n">minute</span><span class="p">,</span> <span class="n">second</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Make and return a Time object with the given hour, minute and second.&quot;&quot;&quot;</span>
     <span class="n">time</span> <span class="o">=</span> <span class="n">Time</span><span class="p">()</span>
     <span class="n">time</span><span class="o">.</span><span class="n">hour</span> <span class="o">=</span> <span class="n">hour</span>
     <span class="n">time</span><span class="o">.</span><span class="n">minute</span> <span class="o">=</span> <span class="n">minute</span>
@@ -566,6 +638,7 @@ The receiver is assigned to the first parameter, so inside the method, <code cla
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">time_to_int</span><span class="p">(</span><span class="n">time</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the number of seconds since midnight.&quot;&quot;&quot;</span>
     <span class="n">minutes</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">hour</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">+</span> <span class="n">time</span><span class="o">.</span><span class="n">minute</span>
     <span class="n">seconds</span> <span class="o">=</span> <span class="n">minutes</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">+</span> <span class="n">time</span><span class="o">.</span><span class="n">second</span>
     <span class="k">return</span> <span class="n">seconds</span>
@@ -609,6 +682,7 @@ Here’s the version from the previous chapter.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">int_to_time</span><span class="p">(</span><span class="n">seconds</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a Time object for a number of seconds since midnight.&quot;&quot;&quot;</span>
     <span class="n">minute</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">seconds</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
     <span class="n">hour</span><span class="p">,</span> <span class="n">minute</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">minute</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">make_time</span><span class="p">(</span><span class="n">hour</span><span class="p">,</span> <span class="n">minute</span><span class="p">,</span> <span class="n">second</span><span class="p">)</span>
@@ -655,6 +729,7 @@ Here’s the function from the previous chapter.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">add_time</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">minutes</span><span class="p">,</span> <span class="n">seconds</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a new Time that is hours, minutes and seconds after time. Does not change time.&quot;&quot;&quot;</span>
     <span class="n">duration</span> <span class="o">=</span> <span class="n">make_time</span><span class="p">(</span><span class="n">hours</span><span class="p">,</span> <span class="n">minutes</span><span class="p">,</span> <span class="n">seconds</span><span class="p">)</span>
     <span class="n">seconds</span> <span class="o">=</span> <span class="n">time_to_int</span><span class="p">(</span><span class="n">time</span><span class="p">)</span> <span class="o">+</span> <span class="n">time_to_int</span><span class="p">(</span><span class="n">duration</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">int_to_time</span><span class="p">(</span><span class="n">seconds</span><span class="p">)</span>
@@ -694,6 +769,7 @@ Here’s the <code class="docutils literal notranslate"><span class="pre">is_aft
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">is_after</span><span class="p">(</span><span class="n">t1</span><span class="p">,</span> <span class="n">t2</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return True if t1 is later in the day than t2.&quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">time_to_int</span><span class="p">(</span><span class="n">t1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">time_to_int</span><span class="p">(</span><span class="n">t2</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -958,6 +1034,7 @@ A condition that should always be true during the execution of a program.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">subtract_time</span><span class="p">(</span><span class="n">t1</span><span class="p">,</span> <span class="n">t2</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the number of seconds from t2 to t1.&quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">time_to_int</span><span class="p">(</span><span class="n">t1</span><span class="p">)</span> <span class="o">-</span> <span class="n">time_to_int</span><span class="p">(</span><span class="n">t2</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -1005,7 +1082,222 @@ Now let’s practice rewriting those functions as methods.</p>
 </div>
 </div>
 </div>
+<!-- apcsp:begin type="exercise" chapter="15" -->
+</section>
+</section>
+<section id="homework">
+<h2><span class="section-number">15.11. </span>Homework<a class="headerlink" href="#homework" title="Link to this heading">#</a></h2>
+<p>Required work is five problems: whichever of Problem 1 or Problem 2, plus Problems 3-5, about 35 minutes total. Doing both 1 and 2 is fine, but the second one earns no additional credit. The time check below must be filled in. The extra credit at the end is optional and never substitutes for a required problem.</p>
+<p>Every function you write in this section needs a docstring, the same as chapter 4 on. The docstrings and doctests are already written for you below, so write the bodies. Use <code class="docutils literal notranslate"><span class="pre">run_doctests</span></code> (defined in the next cell) to check your work before you submit.</p>
+<p>Note: the exercise above (the <code class="docutils literal notranslate"><span class="pre">Date</span></code> class rewritten with methods) are practice. They aren’t graded. This is the graded homework.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">doctest</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_docstring_examples</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">run_doctests</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run the doctests in func&#39;s docstring.&quot;&quot;&quot;</span>
+    <span class="n">run_docstring_examples</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="nb">globals</span><span class="p">(),</span> <span class="n">name</span><span class="o">=</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="problem-1-a-song-class-do-1-or-2">
+<h3><span class="section-number">15.11.1. </span>Problem 1: a Song class (do 1 or 2)<a class="headerlink" href="#problem-1-a-song-class-do-1-or-2" title="Link to this heading">#</a></h3>
+<p>Write a class called <code class="docutils literal notranslate"><span class="pre">Song</span></code> that has a title and a length in seconds. Give it an <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method (the length is optional and defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code>) and a <code class="docutils literal notranslate"><span class="pre">__str__</span></code> method that returns the title and the length as minutes and seconds, like <code class="docutils literal notranslate"><span class="pre">Hey</span> <span class="pre">Jude</span> <span class="pre">(7:05)</span></code>. The seconds always have two digits. The class docstring and its doctests are already written below; write the two methods, and give each method a docstring too.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Song</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A song with a title and a length in seconds.</span>
+
+<span class="sd">    &gt;&gt;&gt; s = Song(&#39;Hey Jude&#39;, 425)</span>
+<span class="sd">    &gt;&gt;&gt; s.title</span>
+<span class="sd">    &#39;Hey Jude&#39;</span>
+<span class="sd">    &gt;&gt;&gt; print(s)</span>
+<span class="sd">    Hey Jude (7:05)</span>
+<span class="sd">    &gt;&gt;&gt; print(Song(&#39;Short&#39;, 59))</span>
+<span class="sd">    Short (0:59)</span>
+<span class="sd">    &gt;&gt;&gt; print(Song(&#39;Untitled&#39;))</span>
+<span class="sd">    Untitled (0:00)</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Solution goes here</span>
+
+
+<span class="n">run_doctests</span><span class="p">(</span><span class="n">Song</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="problem-2-a-movie-class-do-1-or-2">
+<h3><span class="section-number">15.11.2. </span>Problem 2: a Movie class (do 1 or 2)<a class="headerlink" href="#problem-2-a-movie-class-do-1-or-2" title="Link to this heading">#</a></h3>
+<p>Write a class called <code class="docutils literal notranslate"><span class="pre">Movie</span></code> that has a title and a running time in minutes. Give it an <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method (the running time is optional and defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code>) and a <code class="docutils literal notranslate"><span class="pre">__str__</span></code> method that returns the title and the running time as hours and minutes, like <code class="docutils literal notranslate"><span class="pre">Monty</span> <span class="pre">Python</span> <span class="pre">and</span> <span class="pre">the</span> <span class="pre">Holy</span> <span class="pre">Grail:</span> <span class="pre">1h</span> <span class="pre">32m</span></code>. The class docstring and its doctests are already written below; write the two methods, and give each method a docstring too.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Movie</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A movie with a title and a running time in minutes.</span>
+
+<span class="sd">    &gt;&gt;&gt; m = Movie(&#39;Monty Python and the Holy Grail&#39;, 92)</span>
+<span class="sd">    &gt;&gt;&gt; m.minutes</span>
+<span class="sd">    92</span>
+<span class="sd">    &gt;&gt;&gt; print(m)</span>
+<span class="sd">    Monty Python and the Holy Grail: 1h 32m</span>
+<span class="sd">    &gt;&gt;&gt; print(Movie(&#39;Short&#39;, 45))</span>
+<span class="sd">    Short: 0h 45m</span>
+<span class="sd">    &gt;&gt;&gt; print(Movie(&#39;Mystery&#39;))</span>
+<span class="sd">    Mystery: 0h 0m</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Solution goes here</span>
+
+
+<span class="n">run_doctests</span><span class="p">(</span><span class="n">Movie</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="problem-3-subtracting-time-objects">
+<h3><span class="section-number">15.11.3. </span>Problem 3: subtracting Time objects<a class="headerlink" href="#problem-3-subtracting-time-objects" title="Link to this heading">#</a></h3>
+<p>The chapter’s <code class="docutils literal notranslate"><span class="pre">__add__</span></code> lets you write <code class="docutils literal notranslate"><span class="pre">start</span> <span class="pre">+</span> <span class="pre">duration</span></code>. Write a <code class="docutils literal notranslate"><span class="pre">__sub__</span></code> method for <code class="docutils literal notranslate"><span class="pre">Time</span></code> so that <code class="docutils literal notranslate"><span class="pre">later</span> <span class="pre">-</span> <span class="pre">earlier</span></code> returns a new <code class="docutils literal notranslate"><span class="pre">Time</span></code> object holding the difference between two times in the same day. The cell below adds the method to the <code class="docutils literal notranslate"><span class="pre">Time</span></code> class, the same way the chapter’s cells do. The docstring and its doctests are already written; write only the body.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">add_method_to</span> Time
+
+    def __sub__(self, other):
+        &quot;&quot;&quot;Return a new Time that is the difference between two times in one day.
+
+        &gt;&gt;&gt; print(Time(11, 12, 0) - Time(9, 40, 0))
+        01:32:00
+        &gt;&gt;&gt; print(Time(10, 0, 0) - Time(9, 59, 59))
+        00:00:01
+        &quot;&quot;&quot;
+        # Solution goes here
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">run_doctests</span><span class="p">(</span><span class="n">Time</span><span class="o">.</span><span class="fm">__sub__</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now use it. A movie starts at 9:20 PM and ends at 10:52 PM. Make two <code class="docutils literal notranslate"><span class="pre">Time</span></code> objects, subtract them, and print the result.</p>
+<p>If your method is right, you’ll see <code class="docutils literal notranslate"><span class="pre">01:32:00</span></code>.</p>
+</section>
+<section id="problem-4-debug-player">
+<h3><span class="section-number">15.11.4. </span>Problem 4: debug Player<a class="headerlink" href="#problem-4-debug-player" title="Link to this heading">#</a></h3>
+<p>The class below is supposed to print a player’s name and score. Its doctests are correct. Run them, read the failure report, and fix the <strong>class</strong> so all tests pass. Do not change the docstring.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Player</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A player with a name and a score.</span>
+
+<span class="sd">    &gt;&gt;&gt; p = Player(&#39;Ava&#39;, 12)</span>
+<span class="sd">    &gt;&gt;&gt; print(p)</span>
+<span class="sd">    Ava: 12</span>
+<span class="sd">    &gt;&gt;&gt; print(Player(&#39;Ben&#39;))</span>
+<span class="sd">    Ben: 0</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">points</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set the player&#39;s name and points.&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">points</span> <span class="o">=</span> <span class="n">points</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the name and points as text.&quot;&quot;&quot;</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">points</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+
+
+<span class="n">run_doctests</span><span class="p">(</span><span class="n">Player</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="problem-5-reflection">
+<h3><span class="section-number">15.11.5. </span>Problem 5: reflection<a class="headerlink" href="#problem-5-reflection" title="Link to this heading">#</a></h3>
+<p>The chapter’s <code class="docutils literal notranslate"><span class="pre">__init__</span></code> gives <code class="docutils literal notranslate"><span class="pre">Time</span></code> default values, so <code class="docutils literal notranslate"><span class="pre">Time(9)</span></code>, <code class="docutils literal notranslate"><span class="pre">Time(9,</span> <span class="pre">45)</span></code> and <code class="docutils literal notranslate"><span class="pre">Time()</span></code> all work. Explain what the default values buy you, and name one thing that could go wrong in a program if <code class="docutils literal notranslate"><span class="pre">Time</span></code> had no defaults.</p>
+<p>Answer in the markdown cell below.</p>
+<p><em>Type your answer here.</em></p>
+</section>
+<section id="time-check">
+<h3><span class="section-number">15.11.6. </span>Time check<a class="headerlink" href="#time-check" title="Link to this heading">#</a></h3>
+<p>This is graded on being filled in, not on the numbers. There’s no right answer, and low numbers don’t score better. If this chapter took you three hours, I need to know that. These are estimates: nobody expects you to have timed yourself, so a rough number is exactly what’s wanted.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Fill this in before you submit. Rough estimates are fine, and low numbers</span>
+<span class="c1"># don&#39;t score better. Don&#39;t count time on the extra credit below.</span>
+<span class="c1"># chapter_minutes -&gt; reading the chapter and its practice exercises</span>
+<span class="c1"># extra_exercises_minutes -&gt; the five numbered problems above</span>
+<span class="c1"># longest -&gt; which problem took longest, e.g. 1</span>
+<span class="n">chapter_minutes</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">extra_exercises_minutes</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">longest</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">working_in_python</span><span class="w"> </span><span class="kn">import</span> <span class="n">time_check</span>
+<span class="n">time_check</span><span class="p">(</span><span class="n">chapter_minutes</span><span class="p">,</span> <span class="n">extra_exercises_minutes</span><span class="p">,</span> <span class="n">longest</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="extra-credit-adding-seconds-with">
+<h2><span class="section-number">15.12. </span>Extra credit: adding seconds with +<a class="headerlink" href="#extra-credit-adding-seconds-with" title="Link to this heading">#</a></h2>
+<p>Worth 0.5 points. Open to you once you’ve finished the five required problems above; never a substitute for any of them.</p>
+<p>The chapter’s <code class="docutils literal notranslate"><span class="pre">__add__</span></code> works when both sides are <code class="docutils literal notranslate"><span class="pre">Time</span></code> objects. Rewrite it so the right side can also be a plain whole number of seconds, so <code class="docutils literal notranslate"><span class="pre">Time(9,</span> <span class="pre">40)</span> <span class="pre">+</span> <span class="pre">90</span></code> gives <code class="docutils literal notranslate"><span class="pre">09:41:30</span></code>. Use <code class="docutils literal notranslate"><span class="pre">isinstance</span></code>, from chapter 14’s Debugging section, to tell the two cases apart. Put your version in a <code class="docutils literal notranslate"><span class="pre">%%add_method_to</span> <span class="pre">Time</span></code> cell, then test it with the two lines in the cell below.</p>
+<p>Then try <code class="docutils literal notranslate"><span class="pre">90</span> <span class="pre">+</span> <span class="pre">Time(9,</span> <span class="pre">40)</span></code>. Answer in the markdown cell below: what error do you get, and what do you think Python is doing when it hits <code class="docutils literal notranslate"><span class="pre">90</span> <span class="pre">+</span> <span class="pre">...</span></code>?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">add_method_to</span> Time
+
+    def __add__(self, other):
+        # Your code here
+        return None
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">Time</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span> <span class="o">+</span> <span class="mi">90</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Time</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span> <span class="o">+</span> <span class="n">Time</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">30</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><em>Type your answer here.</em></p>
+<!-- apcsp:end --><!-- apcsp:begin type="note" chapter="15" -->
+<section id="finished-copy-your-work">
+<h3><span class="section-number">15.12.1. </span>Finished? Copy your work<a class="headerlink" href="#finished-copy-your-work" title="Link to this heading">#</a></h3>
+<p>This isn’t part of the problems above. It’s a tool. Run the cell below to copy your
+Homework section (including anything you’ve run) as rich text, so it pastes into a
+document already formatted. Works in JupyterLite and in VS Code/a Codespace – click
+the button either way, it detects which one you are in.</p>
+<!-- apcsp:end --><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">working_in_python</span><span class="o">.</span><span class="n">show_copy_homework_button</span><span class="p">(</span><span class="s2">&quot;chap15.ipynb&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
 <!-- apcsp:begin type="note" chapter="15" -->
+</section>
+<section id="or-if-your-teacher-asks-save-your-homework-for-submission">
+<h3><span class="section-number">15.12.2. </span>OR, if your teacher asks, save your homework for submission<a class="headerlink" href="#or-if-your-teacher-asks-save-your-homework-for-submission" title="Link to this heading">#</a></h3>
+<p>Run the cell below. It writes two files into this same folder – <code class="docutils literal notranslate"><span class="pre">chap15-homework.ipynb</span></code>
+and <code class="docutils literal notranslate"><span class="pre">chap15-homework.md</span></code> – containing everything from “Homework” above, including
+whatever you wrote and ran. Submit those two files, not the whole chapter.</p>
+<!-- apcsp:end --><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">working_in_python</span><span class="o">.</span><span class="n">write_homework_files</span><span class="p">(</span><span class="s2">&quot;chap15.ipynb&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<!-- apcsp:begin type="note" chapter="15" -->
+<hr class="docutils" />
 <p><strong>Working in Python</strong> — modified by Eric Brown for a high school Computer Science Principles class. Source and modifications: <a class="reference external" href="https://github.com/porttack/working-in-python">github.com/porttack/working-in-python</a></p>
 <hr class="docutils" />
 <!-- apcsp:end -->
@@ -1094,6 +1386,20 @@ Now let’s practice rewriting those functions as methods.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#glossary">15.9. Glossary</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">15.10. Exercises</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise">15.10.1. Exercise</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#homework">15.11. Homework</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-1-a-song-class-do-1-or-2">15.11.1. Problem 1: a Song class (do 1 or 2)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-2-a-movie-class-do-1-or-2">15.11.2. Problem 2: a Movie class (do 1 or 2)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-3-subtracting-time-objects">15.11.3. Problem 3: subtracting Time objects</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-4-debug-player">15.11.4. Problem 4: debug Player</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-5-reflection">15.11.5. Problem 5: reflection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-check">15.11.6. Time check</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extra-credit-adding-seconds-with">15.12. Extra credit: adding seconds with +</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finished-copy-your-work">15.12.1. Finished? Copy your work</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#or-if-your-teacher-asks-save-your-homework-for-submission">15.12.2. OR, if your teacher asks, save your homework for submission</a></li>
 </ul>
 </li>
 </ul>

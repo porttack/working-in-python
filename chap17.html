@@ -442,6 +442,20 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">17.12.7. Exercise</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#homework">17.13. Homework</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-1-deck-count-suit-do-1-or-2">17.13.1. Problem 1: Deck.count_suit (do 1 or 2)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-2-deck-count-face-cards-do-1-or-2">17.13.2. Problem 2: Deck.count_face_cards (do 1 or 2)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-3-a-blackjackhand-class">17.13.3. Problem 3: a BlackjackHand class</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-4-debug-discardpile">17.13.4. Problem 4: debug DiscardPile</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-5-reflection">17.13.5. Problem 5: reflection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-check">17.13.6. Time check</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extra-credit-dealing-a-round">17.14. Extra credit: dealing a round</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finished-copy-your-work">17.14.1. Finished? Copy your work</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#or-if-your-teacher-asks-save-your-homework-for-submission">17.14.2. OR, if your teacher asks, save your homework for submission</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -453,10 +467,65 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <p>You can order print and ebook versions of <em>Think Python 3e</em> from
-<a class="reference external" href="https://bookshop.org/a/98697/9781098155438">Bookshop.org</a> and
-<a class="reference external" href="https://www.amazon.com/_/dp/1098155432?smid=ATVPDKIKX0DER&amp;amp;_encoding=UTF8&amp;amp;tag=oreilly20-20&amp;amp;_encoding=UTF8&amp;amp;tag=greenteapre01-20&amp;amp;linkCode=ur2&amp;amp;linkId=e2a529f94920295d27ec8a06e757dc7c&amp;amp;camp=1789&amp;amp;creative=9325">Amazon</a>.</p>
-<div class="cell docutils container">
+  <!-- apcsp:begin type="note" chapter="17" -->
+<p><strong>Other Ways to open this chapter:</strong>
+<a class="reference external" href="https://python.porttack.com/jupyterlite-03e83c929b/notebooks/index.html?path=Chapter17-Inheritance.ipynb">JupyterLite</a> |
+<a class="reference external" href="https://colab.research.google.com/github/porttack/working-in-python/blob/v3/chapters/chap17.ipynb">Colab</a> |
+<a class="reference external" href="https://python.porttack.com/chap17.html?readonly">Read Only</a> |
+<a href="https://python.porttack.com/_sources/chap17.ipynb" download="chap17.ipynb">Download</a></p>
+<!-- apcsp:end --><!-- apcsp:begin type="note" chapter="17" -->
+<p id="chap17-jupyterlite-note"><em>Ignore this cell — used when running JupyterLite.</em></p>
+<style>
+#pst-secondary-sidebar { display: none !important; }
+#chap17-jupyterlite-pane {
+  display: none;
+  height: 600px;
+  background: #fff;
+  overflow: hidden;
+}
+#chap17-jupyterlite-pane iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+</style>
+<div id="chap17-jupyterlite-pane">
+<iframe src="jupyterlite-03e83c929b/notebooks/index.html?path=Chapter17-Inheritance.ipynb"></iframe>
+</div>
+<script>
+(function () {
+  var note = document.getElementById("chap17-jupyterlite-note");
+  var pane = document.getElementById("chap17-jupyterlite-pane");
+  if (!pane) return;
+  if (new URLSearchParams(location.search).has("readonly")) {
+    pane.style.display = "none";
+    if (note) note.style.display = "none";
+    return;
+  }
+  var sidebar = document.getElementById("pst-primary-sidebar");
+  if (!sidebar) return;
+  // Only take over the viewport when running inside the Sphinx book site,
+  // where the primary sidebar this pane is docked next to actually exists.
+  // height:auto (rather than the 600px stylesheet fallback, which only
+  // exists for contexts where this script never runs, e.g. viewing the raw
+  // notebook in VS Code) lets top+bottom determine the height, so the pane
+  // fills the whole right side, not a fixed 600px slice of it.
+  pane.style.display = "block";
+  pane.style.position = "fixed";
+  pane.style.top = "0";
+  pane.style.right = "0";
+  pane.style.bottom = "0";
+  pane.style.height = "auto";
+  pane.style.zIndex = "2000";
+  function positionPane() {
+    pane.style.left = sidebar.getBoundingClientRect().right + "px";
+  }
+  new ResizeObserver(positionPane).observe(sidebar);
+  positionPane();
+})();
+</script>
+<!-- apcsp:end --><div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">os.path</span><span class="w"> </span><span class="kn">import</span> <span class="n">basename</span><span class="p">,</span> <span class="n">exists</span>
 
@@ -782,7 +851,8 @@ If we use one of the relational operators, we get a <code class="docutils litera
 <p>To change the behavior of the <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> operator, we can define a special method called <code class="docutils literal notranslate"><span class="pre">__lt__</span></code>, which is short for “less than”.
 For the sake of this example, let’s assume that suit is more important than rank – so all Spades outrank all Hearts, which outrank all Diamonds, and so on.
 If two cards have the same suit, the one with the higher rank wins.</p>
-<p>To implement this logic, we’ll use the following method, which returns a tuple containing a card’s suit and rank, in that order.</p>
+<p>To implement this logic, we’ll use the following method, which returns a tuple containing a card’s suit and rank, in that order.
+A tuple is like a list that can’t be changed.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">add_method_to</span> Card
@@ -878,6 +948,7 @@ an <code class="docutils literal notranslate"><span class="pre">__init__</span><
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Deck</span><span class="p">:</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cards</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Store the list of cards.&quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">cards</span> <span class="o">=</span> <span class="n">cards</span>
 </pre></div>
 </div>
@@ -1367,6 +1438,7 @@ We’ll use the following class to represent poker hands.</p>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Represents a poker hand.&quot;&quot;&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_suit_counts</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return a dict that maps each suit number to how many cards in the hand have it.&quot;&quot;&quot;</span>
         <span class="n">counter</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">for</span> <span class="n">card</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cards</span><span class="p">:</span>
             <span class="n">key</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">suit</span>
@@ -1374,6 +1446,7 @@ We’ll use the following class to represent poker hands.</p>
         <span class="k">return</span> <span class="n">counter</span>
     
     <span class="k">def</span><span class="w"> </span><span class="nf">get_rank_counts</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return a dict that maps each rank to how many cards in the hand have it.&quot;&quot;&quot;</span>
         <span class="n">counter</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">for</span> <span class="n">card</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cards</span><span class="p">:</span>
             <span class="n">key</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">rank</span>
@@ -1749,7 +1822,233 @@ We’ll create two <code class="docutils literal notranslate"><span class="pre">
 <p>Roo’s pouch contains the same contents as Kanga’s, including a reference to <code class="docutils literal notranslate"><span class="pre">roo</span></code>!</p>
 <p>See if you can figure out what went wrong, then write a corrected version of <code class="docutils literal notranslate"><span class="pre">Kangaroo</span></code>.</p>
 <p>In a comment, explain why <code class="docutils literal notranslate"><span class="pre">kanga</span></code> and <code class="docutils literal notranslate"><span class="pre">roo</span></code> ended up sharing the same list. Then use new <code class="docutils literal notranslate"><span class="pre">Kangaroo</span></code> objects to confirm that changing one’s pouch no longer changes the other’s.</p>
+<!-- apcsp:begin type="exercise" chapter="17" -->
+</section>
+</section>
+<section id="homework">
+<h2><span class="section-number">17.13. </span>Homework<a class="headerlink" href="#homework" title="Link to this heading">#</a></h2>
+<p>Required work is five problems: whichever of Problem 1 or Problem 2, plus Problems 3-5, about 35 minutes total. Doing both 1 and 2 is fine, but the second one earns no additional credit. The time check below must be filled in. The extra credit at the end is optional and never substitutes for a required problem.</p>
+<p>Every function you write in this section needs a docstring, the same as chapter 4 on. The docstrings and doctests are already written for you below, so write the bodies. Use <code class="docutils literal notranslate"><span class="pre">run_doctests</span></code> (defined in the next cell) to check your work before you submit.</p>
+<p>Note: the exercises above (<code class="docutils literal notranslate"><span class="pre">find_winner</span></code> and the poker hand methods) are practice. They aren’t graded. This is the graded homework.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">doctest</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_docstring_examples</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">run_doctests</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run the doctests in func&#39;s docstring.&quot;&quot;&quot;</span>
+    <span class="n">run_docstring_examples</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="nb">globals</span><span class="p">(),</span> <span class="n">name</span><span class="o">=</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="problem-1-deck-count-suit-do-1-or-2">
+<h3><span class="section-number">17.13.1. </span>Problem 1: Deck.count_suit (do 1 or 2)<a class="headerlink" href="#problem-1-deck-count-suit-do-1-or-2" title="Link to this heading">#</a></h3>
+<p>Write a <code class="docutils literal notranslate"><span class="pre">Deck</span></code> method called <code class="docutils literal notranslate"><span class="pre">count_suit</span></code> that takes a suit number (0 for Clubs, 1 for Diamonds, 2 for Hearts, 3 for Spades) and returns how many cards in the deck have that suit. The cell below adds the method to <code class="docutils literal notranslate"><span class="pre">Deck</span></code>, the same way the chapter’s cells do. The docstring and its doctests are already written; write only the body.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">add_method_to</span> Deck
+
+    def count_suit(self, suit):
+        &quot;&quot;&quot;Return how many cards in this deck have the given suit number.
+
+        &gt;&gt;&gt; Deck(Deck.make_cards()).count_suit(0)
+        13
+        &gt;&gt;&gt; Deck([Card(0, 2), Card(1, 2), Card(0, 5)]).count_suit(0)
+        2
+        &gt;&gt;&gt; Deck([Card(0, 2), Card(1, 2), Card(0, 5)]).count_suit(3)
+        0
+        &quot;&quot;&quot;
+        # Solution goes here
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">run_doctests</span><span class="p">(</span><span class="n">Deck</span><span class="o">.</span><span class="n">count_suit</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="problem-2-deck-count-face-cards-do-1-or-2">
+<h3><span class="section-number">17.13.2. </span>Problem 2: Deck.count_face_cards (do 1 or 2)<a class="headerlink" href="#problem-2-deck-count-face-cards-do-1-or-2" title="Link to this heading">#</a></h3>
+<p>Write a <code class="docutils literal notranslate"><span class="pre">Deck</span></code> method called <code class="docutils literal notranslate"><span class="pre">count_face_cards</span></code> that returns how many cards in the deck are face cards: Jacks (rank 11), Queens (rank 12) and Kings (rank 13). Aces are not face cards. The cell below adds the method to <code class="docutils literal notranslate"><span class="pre">Deck</span></code>. The docstring and its doctests are already written; write only the body.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">add_method_to</span> Deck
+
+    def count_face_cards(self):
+        &quot;&quot;&quot;Return how many Jacks, Queens and Kings are in this deck.
+
+        &gt;&gt;&gt; Deck(Deck.make_cards()).count_face_cards()
+        12
+        &gt;&gt;&gt; Deck([Card(0, 11), Card(1, 2), Card(3, 13), Card(2, 14)]).count_face_cards()
+        2
+        &gt;&gt;&gt; Deck([]).count_face_cards()
+        0
+        &quot;&quot;&quot;
+        # Solution goes here
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">run_doctests</span><span class="p">(</span><span class="n">Deck</span><span class="o">.</span><span class="n">count_face_cards</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="problem-3-a-blackjackhand-class">
+<h3><span class="section-number">17.13.3. </span>Problem 3: a BlackjackHand class<a class="headerlink" href="#problem-3-a-blackjackhand-class" title="Link to this heading">#</a></h3>
+<p>In blackjack, each card is worth points: a card from 2 to 10 is worth its rank, a Jack, Queen or King is worth 10, and an Ace is worth 11 unless that would push the total over 21, in which case that Ace is worth 1 instead. (In this chapter an Ace can have rank 14, or rank 1.)</p>
+<p>Write a class called <code class="docutils literal notranslate"><span class="pre">BlackjackHand</span></code> that <strong>inherits from <code class="docutils literal notranslate"><span class="pre">Hand</span></code></strong> and has a method called <code class="docutils literal notranslate"><span class="pre">total</span></code> that returns the hand’s blackjack total. You don’t need an <code class="docutils literal notranslate"><span class="pre">__init__</span></code>: it inherits <code class="docutils literal notranslate"><span class="pre">Hand</span></code>’s, and it inherits <code class="docutils literal notranslate"><span class="pre">put_card</span></code> from <code class="docutils literal notranslate"><span class="pre">Deck</span></code>. The class docstring and its doctests are already written; write only the method.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">BlackjackHand</span><span class="p">(</span><span class="n">Hand</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A hand of cards in blackjack.</span>
+
+<span class="sd">    &gt;&gt;&gt; hand = BlackjackHand(&#39;me&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; hand.put_card(Card(0, 14))</span>
+<span class="sd">    &gt;&gt;&gt; hand.put_card(Card(1, 13))</span>
+<span class="sd">    &gt;&gt;&gt; hand.total()</span>
+<span class="sd">    21</span>
+<span class="sd">    &gt;&gt;&gt; hand.put_card(Card(2, 5))</span>
+<span class="sd">    &gt;&gt;&gt; hand.total()</span>
+<span class="sd">    16</span>
+<span class="sd">    &gt;&gt;&gt; hand.put_card(Card(3, 9))</span>
+<span class="sd">    &gt;&gt;&gt; hand.total()</span>
+<span class="sd">    25</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Solution goes here</span>
+
+
+<span class="n">run_doctests</span><span class="p">(</span><span class="n">BlackjackHand</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now try it. Make a full <code class="docutils literal notranslate"><span class="pre">Deck</span></code>, shuffle it, make a <code class="docutils literal notranslate"><span class="pre">BlackjackHand</span></code>, and use <code class="docutils literal notranslate"><span class="pre">move_cards</span></code> to deal two cards into it. Print the hand and its total. Run the cell a few times: the cards, and the total, change each time.</p>
+</section>
+<section id="problem-4-debug-discardpile">
+<h3><span class="section-number">17.13.4. </span>Problem 4: debug DiscardPile<a class="headerlink" href="#problem-4-debug-discardpile" title="Link to this heading">#</a></h3>
+<p>A <code class="docutils literal notranslate"><span class="pre">DiscardPile</span></code> is a <code class="docutils literal notranslate"><span class="pre">Deck</span></code> that also has a name. Its doctests are correct, but the class crashes. Run them, read the failure report, and fix the <strong>class</strong> so all tests pass. Do not change the docstring.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">DiscardPile</span><span class="p">(</span><span class="n">Deck</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A pile of discarded cards, with a name.</span>
+
+<span class="sd">    &gt;&gt;&gt; pile = DiscardPile(&#39;discards&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; pile.put_card(Card(0, 5))</span>
+<span class="sd">    &gt;&gt;&gt; pile.put_card(Card(3, 14))</span>
+<span class="sd">    &gt;&gt;&gt; print(pile)</span>
+<span class="sd">    5 of Clubs</span>
+<span class="sd">    Ace of Spades</span>
+<span class="sd">    &gt;&gt;&gt; pile.name</span>
+<span class="sd">    &#39;discards&#39;</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set the name of the pile.&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+
+
+<span class="n">run_doctests</span><span class="p">(</span><span class="n">DiscardPile</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="problem-5-reflection">
+<h3><span class="section-number">17.13.5. </span>Problem 5: reflection<a class="headerlink" href="#problem-5-reflection" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Hand</span></code> inherits from <code class="docutils literal notranslate"><span class="pre">Deck</span></code>. Name one thing <code class="docutils literal notranslate"><span class="pre">Hand</span></code> got for free from <code class="docutils literal notranslate"><span class="pre">Deck</span></code>, and one thing <code class="docutils literal notranslate"><span class="pre">Hand</span></code> had to define for itself. Then explain why inheriting is better than copying <code class="docutils literal notranslate"><span class="pre">Deck</span></code>’s code into <code class="docutils literal notranslate"><span class="pre">Hand</span></code> and <code class="docutils literal notranslate"><span class="pre">BlackjackHand</span></code>.</p>
+<p>Answer in the markdown cell below.</p>
+<p><em>Type your answer here.</em></p>
+</section>
+<section id="time-check">
+<h3><span class="section-number">17.13.6. </span>Time check<a class="headerlink" href="#time-check" title="Link to this heading">#</a></h3>
+<p>This is graded on being filled in, not on the numbers. There’s no right answer, and low numbers don’t score better. If this chapter took you three hours, I need to know that. These are estimates: nobody expects you to have timed yourself, so a rough number is exactly what’s wanted.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Fill this in before you submit. Rough estimates are fine, and low numbers</span>
+<span class="c1"># don&#39;t score better. Don&#39;t count time on the extra credit below.</span>
+<span class="c1"># chapter_minutes -&gt; reading the chapter and its practice exercises</span>
+<span class="c1"># extra_exercises_minutes -&gt; the five numbered problems above</span>
+<span class="c1"># longest -&gt; which problem took longest, e.g. 1</span>
+<span class="n">chapter_minutes</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">extra_exercises_minutes</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">longest</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">working_in_python</span><span class="w"> </span><span class="kn">import</span> <span class="n">time_check</span>
+<span class="n">time_check</span><span class="p">(</span><span class="n">chapter_minutes</span><span class="p">,</span> <span class="n">extra_exercises_minutes</span><span class="p">,</span> <span class="n">longest</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="extra-credit-dealing-a-round">
+<h2><span class="section-number">17.14. </span>Extra credit: dealing a round<a class="headerlink" href="#extra-credit-dealing-a-round" title="Link to this heading">#</a></h2>
+<p>Worth 0.5 points. Open to you once you’ve finished the five required problems above; never a substitute for any of them.</p>
+<p>Write a <code class="docutils literal notranslate"><span class="pre">Deck</span></code> method called <code class="docutils literal notranslate"><span class="pre">deal_round</span></code> that takes a list of hands and gives each hand one card, one hand at a time. Add it with a <code class="docutils literal notranslate"><span class="pre">%%add_method_to</span> <span class="pre">Deck</span></code> cell, then test it with the cell below.</p>
+<p>Answer in the markdown cell below: what three numbers does the last line print, and why is each one what it is?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">add_method_to</span> Deck
+
+    def deal_round(self, hands):
+        # Your code here
+        return None
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">deck</span> <span class="o">=</span> <span class="n">Deck</span><span class="p">(</span><span class="n">Deck</span><span class="o">.</span><span class="n">make_cards</span><span class="p">())</span>
+<span class="n">hand1</span> <span class="o">=</span> <span class="n">Hand</span><span class="p">(</span><span class="s1">&#39;one&#39;</span><span class="p">)</span>
+<span class="n">hand2</span> <span class="o">=</span> <span class="n">Hand</span><span class="p">(</span><span class="s1">&#39;two&#39;</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+    <span class="n">deck</span><span class="o">.</span><span class="n">deal_round</span><span class="p">([</span><span class="n">hand1</span><span class="p">,</span> <span class="n">hand2</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">hand1</span><span class="o">.</span><span class="n">cards</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">hand2</span><span class="o">.</span><span class="n">cards</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">deck</span><span class="o">.</span><span class="n">cards</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><em>Type your answer here.</em></p>
+<!-- apcsp:end --><!-- apcsp:begin type="note" chapter="17" -->
+<section id="finished-copy-your-work">
+<h3><span class="section-number">17.14.1. </span>Finished? Copy your work<a class="headerlink" href="#finished-copy-your-work" title="Link to this heading">#</a></h3>
+<p>This isn’t part of the problems above. It’s a tool. Run the cell below to copy your
+Homework section (including anything you’ve run) as rich text, so it pastes into a
+document already formatted. Works in JupyterLite and in VS Code/a Codespace – click
+the button either way, it detects which one you are in.</p>
+<!-- apcsp:end --><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">working_in_python</span><span class="o">.</span><span class="n">show_copy_homework_button</span><span class="p">(</span><span class="s2">&quot;chap17.ipynb&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
 <!-- apcsp:begin type="note" chapter="17" -->
+</section>
+<section id="or-if-your-teacher-asks-save-your-homework-for-submission">
+<h3><span class="section-number">17.14.2. </span>OR, if your teacher asks, save your homework for submission<a class="headerlink" href="#or-if-your-teacher-asks-save-your-homework-for-submission" title="Link to this heading">#</a></h3>
+<p>Run the cell below. It writes two files into this same folder – <code class="docutils literal notranslate"><span class="pre">chap17-homework.ipynb</span></code>
+and <code class="docutils literal notranslate"><span class="pre">chap17-homework.md</span></code> – containing everything from “Homework” above, including
+whatever you wrote and ran. Submit those two files, not the whole chapter.</p>
+<!-- apcsp:end --><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">working_in_python</span><span class="o">.</span><span class="n">write_homework_files</span><span class="p">(</span><span class="s2">&quot;chap17.ipynb&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<!-- apcsp:begin type="note" chapter="17" -->
+<hr class="docutils" />
 <p><strong>Working in Python</strong> — modified by Eric Brown for a high school Computer Science Principles class. Source and modifications: <a class="reference external" href="https://github.com/porttack/working-in-python">github.com/porttack/working-in-python</a></p>
 <hr class="docutils" />
 <!-- apcsp:end -->
@@ -1846,6 +2145,20 @@ We’ll create two <code class="docutils literal notranslate"><span class="pre">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">17.12.5. Exercise</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">17.12.6. Exercise</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">17.12.7. Exercise</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#homework">17.13. Homework</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-1-deck-count-suit-do-1-or-2">17.13.1. Problem 1: Deck.count_suit (do 1 or 2)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-2-deck-count-face-cards-do-1-or-2">17.13.2. Problem 2: Deck.count_face_cards (do 1 or 2)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-3-a-blackjackhand-class">17.13.3. Problem 3: a BlackjackHand class</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-4-debug-discardpile">17.13.4. Problem 4: debug DiscardPile</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-5-reflection">17.13.5. Problem 5: reflection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-check">17.13.6. Time check</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extra-credit-dealing-a-round">17.14. Extra credit: dealing a round</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finished-copy-your-work">17.14.1. Finished? Copy your work</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#or-if-your-teacher-asks-save-your-homework-for-submission">17.14.2. OR, if your teacher asks, save your homework for submission</a></li>
 </ul>
 </li>
 </ul>

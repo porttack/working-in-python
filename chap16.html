@@ -438,6 +438,20 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">16.10.5. Exercise</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#homework">16.11. Homework</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-1-point-distance-to-do-1-or-2">16.11.1. Problem 1: Point.distance_to (do 1 or 2)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-2-rectangle-contains-do-1-or-2">16.11.2. Problem 2: Rectangle.contains (do 1 or 2)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-3-rectangle-moved">16.11.3. Problem 3: Rectangle.moved</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-4-debug-rectangle-eq">16.11.4. Problem 4: debug Rectangle.<strong>eq</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-5-reflection">16.11.5. Problem 5: reflection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-check">16.11.6. Time check</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extra-credit-do-two-rectangles-overlap">16.12. Extra credit: do two rectangles overlap?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finished-copy-your-work">16.12.1. Finished? Copy your work</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#or-if-your-teacher-asks-save-your-homework-for-submission">16.12.2. OR, if your teacher asks, save your homework for submission</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -449,10 +463,65 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <p>You can order print and ebook versions of <em>Think Python 3e</em> from
-<a class="reference external" href="https://bookshop.org/a/98697/9781098155438">Bookshop.org</a> and
-<a class="reference external" href="https://www.amazon.com/_/dp/1098155432?smid=ATVPDKIKX0DER&amp;amp;_encoding=UTF8&amp;amp;tag=oreilly20-20&amp;amp;_encoding=UTF8&amp;amp;tag=greenteapre01-20&amp;amp;linkCode=ur2&amp;amp;linkId=e2a529f94920295d27ec8a06e757dc7c&amp;amp;camp=1789&amp;amp;creative=9325">Amazon</a>.</p>
-<div class="cell docutils container">
+  <!-- apcsp:begin type="note" chapter="16" -->
+<p><strong>Other Ways to open this chapter:</strong>
+<a class="reference external" href="https://python.porttack.com/jupyterlite-03e83c929b/notebooks/index.html?path=Chapter16-Classes-and-Objects.ipynb">JupyterLite</a> |
+<a class="reference external" href="https://colab.research.google.com/github/porttack/working-in-python/blob/v3/chapters/chap16.ipynb">Colab</a> |
+<a class="reference external" href="https://python.porttack.com/chap16.html?readonly">Read Only</a> |
+<a href="https://python.porttack.com/_sources/chap16.ipynb" download="chap16.ipynb">Download</a></p>
+<!-- apcsp:end --><!-- apcsp:begin type="note" chapter="16" -->
+<p id="chap16-jupyterlite-note"><em>Ignore this cell — used when running JupyterLite.</em></p>
+<style>
+#pst-secondary-sidebar { display: none !important; }
+#chap16-jupyterlite-pane {
+  display: none;
+  height: 600px;
+  background: #fff;
+  overflow: hidden;
+}
+#chap16-jupyterlite-pane iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+</style>
+<div id="chap16-jupyterlite-pane">
+<iframe src="jupyterlite-03e83c929b/notebooks/index.html?path=Chapter16-Classes-and-Objects.ipynb"></iframe>
+</div>
+<script>
+(function () {
+  var note = document.getElementById("chap16-jupyterlite-note");
+  var pane = document.getElementById("chap16-jupyterlite-pane");
+  if (!pane) return;
+  if (new URLSearchParams(location.search).has("readonly")) {
+    pane.style.display = "none";
+    if (note) note.style.display = "none";
+    return;
+  }
+  var sidebar = document.getElementById("pst-primary-sidebar");
+  if (!sidebar) return;
+  // Only take over the viewport when running inside the Sphinx book site,
+  // where the primary sidebar this pane is docked next to actually exists.
+  // height:auto (rather than the 600px stylesheet fallback, which only
+  // exists for contexts where this script never runs, e.g. viewing the raw
+  // notebook in VS Code) lets top+bottom determine the height, so the pane
+  // fills the whole right side, not a fixed 600px slice of it.
+  pane.style.display = "block";
+  pane.style.position = "fixed";
+  pane.style.top = "0";
+  pane.style.right = "0";
+  pane.style.bottom = "0";
+  pane.style.height = "auto";
+  pane.style.zIndex = "2000";
+  function positionPane() {
+    pane.style.left = sidebar.getBoundingClientRect().right + "px";
+  }
+  new ResizeObserver(positionPane).observe(sidebar);
+  positionPane();
+})();
+</script>
+<!-- apcsp:end --><div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">os.path</span><span class="w"> </span><span class="kn">import</span> <span class="n">basename</span><span class="p">,</span> <span class="n">exists</span>
 
@@ -504,10 +573,12 @@ To do that, we’ll start with a class definition for <code class="docutils lite
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Represents a point in 2-D space.&quot;&quot;&quot;</span>
     
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set the x and y coordinates.&quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">x</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">y</span>
         
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return a string like Point(0, 0).&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s1">&#39;Point(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="si">}</span><span class="s1">)&#39;</span>
 </pre></div>
 </div>
@@ -607,10 +678,12 @@ As usual, we’ll start with an <code class="docutils literal notranslate"><span
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Line</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p1</span><span class="p">,</span> <span class="n">p2</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set the two points at the ends of the line.&quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">p1</span> <span class="o">=</span> <span class="n">p1</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">p2</span> <span class="o">=</span> <span class="n">p2</span>
         
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return a string that shows both end points.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s1">&#39;Line(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">p1</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">p2</span><span class="si">}</span><span class="s1">)&#39;</span>
 </pre></div>
 </div>
@@ -782,11 +855,13 @@ Here is the class definition.</p>
 <span class="sd">    attributes: width, height, corner.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">corner</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Set the width, height and corner point.&quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">=</span> <span class="n">width</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">height</span> <span class="o">=</span> <span class="n">height</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">corner</span> <span class="o">=</span> <span class="n">corner</span>
         
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return a string that shows the width, height and corner.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s1">&#39;Rectangle(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">corner</span><span class="si">}</span><span class="s1">)&#39;</span>
 </pre></div>
 </div>
@@ -809,6 +884,7 @@ Now we can instantiate a <code class="docutils literal notranslate"><span class=
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">diagram</span><span class="w"> </span><span class="kn">import</span> <span class="n">Binding</span><span class="p">,</span> <span class="n">Value</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">make_rectangle_binding</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Make the diagram pieces that show a Rectangle and its corner Point.&quot;&quot;&quot;</span>
     <span class="n">d1</span> <span class="o">=</span> <span class="nb">vars</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">corner</span><span class="p">)</span>
     <span class="n">frame_corner</span> <span class="o">=</span> <span class="n">make_frame</span><span class="p">(</span><span class="n">d1</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;Point&#39;</span><span class="p">,</span> <span class="n">dy</span><span class="o">=-</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">offsetx</span><span class="o">=</span><span class="mf">0.07</span><span class="p">)</span>
 
@@ -854,6 +930,9 @@ Now we can instantiate a <code class="docutils literal notranslate"><span class=
 </div>
 </div>
 </div>
+<p>Notice that <code class="docutils literal notranslate"><span class="pre">make_points</span></code> ends with <code class="docutils literal notranslate"><span class="pre">return</span> <span class="pre">p1,</span> <span class="pre">p2,</span> <span class="pre">p3,</span> <span class="pre">p4</span></code>.
+A function that returns several values like this really returns one <strong>tuple</strong>, which is like a list that can’t be changed.
+In <code class="docutils literal notranslate"><span class="pre">make_lines</span></code>, the line <code class="docutils literal notranslate"><span class="pre">p1,</span> <span class="pre">p2,</span> <span class="pre">p3,</span> <span class="pre">p4</span> <span class="pre">=</span> <span class="pre">self.make_points()</span></code> unpacks it into four variables.</p>
 <p>Then we’ll make four <code class="docutils literal notranslate"><span class="pre">Line</span></code> objects to represent the sides.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1375,6 +1454,7 @@ Include special methods <code class="docutils literal notranslate"><span class="
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
     
 <span class="k">def</span><span class="w"> </span><span class="nf">draw_circle</span><span class="p">(</span><span class="n">radius</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Draw a circle with the given radius, using a polygon with 30 sides.&quot;&quot;&quot;</span>
     <span class="n">circumference</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">radius</span>
     <span class="n">n</span> <span class="o">=</span> <span class="mi">30</span>
     <span class="n">length</span> <span class="o">=</span> <span class="n">circumference</span> <span class="o">/</span> <span class="n">n</span>
@@ -1420,7 +1500,251 @@ We’ll start with a square <code class="docutils literal notranslate"><span cla
 </div>
 </div>
 </div>
+<!-- apcsp:begin type="exercise" chapter="16" -->
+</section>
+</section>
+<section id="homework">
+<h2><span class="section-number">16.11. </span>Homework<a class="headerlink" href="#homework" title="Link to this heading">#</a></h2>
+<p>Required work is five problems: whichever of Problem 1 or Problem 2, plus Problems 3-5, about 35 minutes total. Doing both 1 and 2 is fine, but the second one earns no additional credit. The time check below must be filled in. The extra credit at the end is optional and never substitutes for a required problem.</p>
+<p>Every function you write in this section needs a docstring, the same as chapter 4 on. The docstrings and doctests are already written for you below, so write the bodies. Use <code class="docutils literal notranslate"><span class="pre">run_doctests</span></code> (defined in the next cell) to check your work before you submit.</p>
+<p>Note: the exercises above (<code class="docutils literal notranslate"><span class="pre">Line.__eq__</span></code>, the two <code class="docutils literal notranslate"><span class="pre">midpoint</span></code> methods, and <code class="docutils literal notranslate"><span class="pre">make_cross</span></code>) are practice. They aren’t graded. This is the graded homework.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">doctest</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_docstring_examples</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">copy</span><span class="p">,</span> <span class="n">deepcopy</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">run_doctests</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run the doctests in func&#39;s docstring.&quot;&quot;&quot;</span>
+    <span class="n">run_docstring_examples</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="nb">globals</span><span class="p">(),</span> <span class="n">name</span><span class="o">=</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="problem-1-point-distance-to-do-1-or-2">
+<h3><span class="section-number">16.11.1. </span>Problem 1: Point.distance_to (do 1 or 2)<a class="headerlink" href="#problem-1-point-distance-to-do-1-or-2" title="Link to this heading">#</a></h3>
+<p>Write a <code class="docutils literal notranslate"><span class="pre">Point</span></code> method called <code class="docutils literal notranslate"><span class="pre">distance_to</span></code> that takes another <code class="docutils literal notranslate"><span class="pre">Point</span></code> and returns the straight-line distance between the two points. You can use the Pythagorean theorem from chapter 2: the distance is the square root of <code class="docutils literal notranslate"><span class="pre">dx**2</span> <span class="pre">+</span> <span class="pre">dy**2</span></code>, and <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">**</span> <span class="pre">0.5</span></code> is the square root of <code class="docutils literal notranslate"><span class="pre">x</span></code>. The cell below adds the method to <code class="docutils literal notranslate"><span class="pre">Point</span></code>, the same way the chapter’s cells do. The docstring and its doctests are already written; write only the body.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">add_method_to</span> Point
+
+    def distance_to(self, other):
+        &quot;&quot;&quot;Return the straight-line distance from this point to other.
+
+        &gt;&gt;&gt; Point(0, 0).distance_to(Point(3, 4))
+        5.0
+        &gt;&gt;&gt; Point(1, 1).distance_to(Point(1, 1))
+        0.0
+        &gt;&gt;&gt; Point(-2, 5).distance_to(Point(-2, 1))
+        4.0
+        &quot;&quot;&quot;
+        # Solution goes here
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">run_doctests</span><span class="p">(</span><span class="n">Point</span><span class="o">.</span><span class="n">distance_to</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="problem-2-rectangle-contains-do-1-or-2">
+<h3><span class="section-number">16.11.2. </span>Problem 2: Rectangle.contains (do 1 or 2)<a class="headerlink" href="#problem-2-rectangle-contains-do-1-or-2" title="Link to this heading">#</a></h3>
+<p>Write a <code class="docutils literal notranslate"><span class="pre">Rectangle</span></code> method called <code class="docutils literal notranslate"><span class="pre">contains</span></code> that takes a <code class="docutils literal notranslate"><span class="pre">Point</span></code> and returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the point is inside the rectangle or exactly on its edge, and <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise. In this chapter a rectangle’s <code class="docutils literal notranslate"><span class="pre">corner</span></code> is its lower left corner: the rectangle covers <code class="docutils literal notranslate"><span class="pre">x</span></code> from <code class="docutils literal notranslate"><span class="pre">corner.x</span></code> to <code class="docutils literal notranslate"><span class="pre">corner.x</span> <span class="pre">+</span> <span class="pre">width</span></code>, and <code class="docutils literal notranslate"><span class="pre">y</span></code> from <code class="docutils literal notranslate"><span class="pre">corner.y</span></code> to <code class="docutils literal notranslate"><span class="pre">corner.y</span> <span class="pre">+</span> <span class="pre">height</span></code>. The docstring and its doctests are already written; write only the body.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">add_method_to</span> Rectangle
+
+    def contains(self, point):
+        &quot;&quot;&quot;Return True if point is inside this rectangle or on its edge.
+
+        &gt;&gt;&gt; r = Rectangle(100, 50, Point(30, 20))
+        &gt;&gt;&gt; r.contains(Point(50, 40))
+        True
+        &gt;&gt;&gt; r.contains(Point(30, 20))
+        True
+        &gt;&gt;&gt; r.contains(Point(130, 70))
+        True
+        &gt;&gt;&gt; r.contains(Point(131, 40))
+        False
+        &gt;&gt;&gt; r.contains(Point(50, 71))
+        False
+        &gt;&gt;&gt; r.contains(Point(29, 40))
+        False
+        &quot;&quot;&quot;
+        # Solution goes here
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">run_doctests</span><span class="p">(</span><span class="n">Rectangle</span><span class="o">.</span><span class="n">contains</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="problem-3-rectangle-moved">
+<h3><span class="section-number">16.11.3. </span>Problem 3: Rectangle.moved<a class="headerlink" href="#problem-3-rectangle-moved" title="Link to this heading">#</a></h3>
+<p>Write a <code class="docutils literal notranslate"><span class="pre">Rectangle</span></code> method called <code class="docutils literal notranslate"><span class="pre">moved</span></code> that takes <code class="docutils literal notranslate"><span class="pre">dx</span></code> and <code class="docutils literal notranslate"><span class="pre">dy</span></code> and returns a <strong>new</strong> <code class="docutils literal notranslate"><span class="pre">Rectangle</span></code> shifted by that much. The original rectangle must not change. (The chapter’s <code class="docutils literal notranslate"><span class="pre">translate</span></code> changes the rectangle it is called on. This one is the pure-function version.) <code class="docutils literal notranslate"><span class="pre">deepcopy</span></code> is imported in the setup cell at the top of this section. The docstring and its doctests are already written; write only the body.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">add_method_to</span> Rectangle
+
+    def moved(self, dx, dy):
+        &quot;&quot;&quot;Return a NEW rectangle shifted by dx and dy. The original must not change.
+
+        &gt;&gt;&gt; r1 = Rectangle(100, 50, Point(30, 20))
+        &gt;&gt;&gt; r2 = r1.moved(10, 5)
+        &gt;&gt;&gt; print(r2)
+        Rectangle(100, 50, Point(40, 25))
+        &gt;&gt;&gt; print(r1)
+        Rectangle(100, 50, Point(30, 20))
+        &quot;&quot;&quot;
+        # Solution goes here
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">run_doctests</span><span class="p">(</span><span class="n">Rectangle</span><span class="o">.</span><span class="n">moved</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Run the cell below, then answer in the markdown cell under it: why is the last line <code class="docutils literal notranslate"><span class="pre">False</span></code>?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">r1</span> <span class="o">=</span> <span class="n">Rectangle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">Point</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
+<span class="n">r2</span> <span class="o">=</span> <span class="n">r1</span><span class="o">.</span><span class="n">moved</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">r1</span><span class="o">.</span><span class="n">corner</span> <span class="ow">is</span> <span class="n">r2</span><span class="o">.</span><span class="n">corner</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><em>Type your answer here.</em></p>
+</section>
+<section id="problem-4-debug-rectangle-eq">
+<h3><span class="section-number">16.11.4. </span>Problem 4: debug Rectangle.<strong>eq</strong><a class="headerlink" href="#problem-4-debug-rectangle-eq" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">__eq__</span></code> method below is supposed to say two rectangles are equivalent when they have the same width, height and corner. Its doctests are correct. Run them, read the failure report, and fix the <strong>method</strong> so all tests pass. Do not change the docstring.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">add_method_to</span> Rectangle
+
+    def __eq__(self, other):
+        &quot;&quot;&quot;Return True if the rectangles have the same width, height and corner.
+
+        &gt;&gt;&gt; Rectangle(10, 5, Point(0, 0)) == Rectangle(10, 5, Point(0, 0))
+        True
+        &gt;&gt;&gt; Rectangle(10, 5, Point(0, 0)) == Rectangle(10, 5, Point(1, 0))
+        False
+        &gt;&gt;&gt; Rectangle(10, 5, Point(0, 0)) == Rectangle(10, 6, Point(0, 0))
+        False
+        &quot;&quot;&quot;
+        return self.width == other.width and self.height == other.height
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">run_doctests</span><span class="p">(</span><span class="n">Rectangle</span><span class="o">.</span><span class="fm">__eq__</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="problem-5-reflection">
+<h3><span class="section-number">16.11.5. </span>Problem 5: reflection<a class="headerlink" href="#problem-5-reflection" title="Link to this heading">#</a></h3>
+<p>A <code class="docutils literal notranslate"><span class="pre">Rectangle</span></code> contains a <code class="docutils literal notranslate"><span class="pre">Point</span></code>. Explain, in your own words, what goes wrong if you use <code class="docutils literal notranslate"><span class="pre">copy</span></code> instead of <code class="docutils literal notranslate"><span class="pre">deepcopy</span></code> to duplicate a rectangle and then move the copy. Say what is <strong>shared</strong> between the two rectangles, and what you would see happen to the original.</p>
+<p>Answer in the markdown cell below.</p>
+<p><em>Type your answer here.</em></p>
+</section>
+<section id="time-check">
+<h3><span class="section-number">16.11.6. </span>Time check<a class="headerlink" href="#time-check" title="Link to this heading">#</a></h3>
+<p>This is graded on being filled in, not on the numbers. There’s no right answer, and low numbers don’t score better. If this chapter took you three hours, I need to know that. These are estimates: nobody expects you to have timed yourself, so a rough number is exactly what’s wanted.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Fill this in before you submit. Rough estimates are fine, and low numbers</span>
+<span class="c1"># don&#39;t score better. Don&#39;t count time on the extra credit below.</span>
+<span class="c1"># chapter_minutes -&gt; reading the chapter and its practice exercises</span>
+<span class="c1"># extra_exercises_minutes -&gt; the five numbered problems above</span>
+<span class="c1"># longest -&gt; which problem took longest, e.g. 1</span>
+<span class="n">chapter_minutes</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">extra_exercises_minutes</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">longest</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">working_in_python</span><span class="w"> </span><span class="kn">import</span> <span class="n">time_check</span>
+<span class="n">time_check</span><span class="p">(</span><span class="n">chapter_minutes</span><span class="p">,</span> <span class="n">extra_exercises_minutes</span><span class="p">,</span> <span class="n">longest</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="extra-credit-do-two-rectangles-overlap">
+<h2><span class="section-number">16.12. </span>Extra credit: do two rectangles overlap?<a class="headerlink" href="#extra-credit-do-two-rectangles-overlap" title="Link to this heading">#</a></h2>
+<p>Worth 0.5 points. Open to you once you’ve finished the five required problems above; never a substitute for any of them.</p>
+<p>Write a <code class="docutils literal notranslate"><span class="pre">Rectangle</span></code> method called <code class="docutils literal notranslate"><span class="pre">overlaps</span></code> that takes another <code class="docutils literal notranslate"><span class="pre">Rectangle</span></code> and returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the two rectangles share any area. Rectangles that only touch along an edge do <strong>not</strong> overlap. Add it with a <code class="docutils literal notranslate"><span class="pre">%%add_method_to</span> <span class="pre">Rectangle</span></code> cell, then test it on the pairs in the cell below.</p>
+<p>Answer in the markdown cell below: which of the three comparisons print <code class="docutils literal notranslate"><span class="pre">True</span></code>, and what rule did you use to decide?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">add_method_to</span> Rectangle
+
+    def overlaps(self, other):
+        # Your code here
+        return None
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="n">Rectangle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">Rectangle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">Point</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">25</span><span class="p">))</span>   <span class="c1"># overlaps a in the middle</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">Rectangle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">Point</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">))</span>   <span class="c1"># far away</span>
+<span class="n">d</span> <span class="o">=</span> <span class="n">Rectangle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">Point</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>    <span class="c1"># touches a along an edge</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">overlaps</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="n">a</span><span class="o">.</span><span class="n">overlaps</span><span class="p">(</span><span class="n">c</span><span class="p">),</span> <span class="n">a</span><span class="o">.</span><span class="n">overlaps</span><span class="p">(</span><span class="n">d</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><em>Type your answer here.</em></p>
+<!-- apcsp:end --><!-- apcsp:begin type="note" chapter="16" -->
+<section id="finished-copy-your-work">
+<h3><span class="section-number">16.12.1. </span>Finished? Copy your work<a class="headerlink" href="#finished-copy-your-work" title="Link to this heading">#</a></h3>
+<p>This isn’t part of the problems above. It’s a tool. Run the cell below to copy your
+Homework section (including anything you’ve run) as rich text, so it pastes into a
+document already formatted. Works in JupyterLite and in VS Code/a Codespace – click
+the button either way, it detects which one you are in.</p>
+<!-- apcsp:end --><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">working_in_python</span><span class="o">.</span><span class="n">show_copy_homework_button</span><span class="p">(</span><span class="s2">&quot;chap16.ipynb&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
 <!-- apcsp:begin type="note" chapter="16" -->
+</section>
+<section id="or-if-your-teacher-asks-save-your-homework-for-submission">
+<h3><span class="section-number">16.12.2. </span>OR, if your teacher asks, save your homework for submission<a class="headerlink" href="#or-if-your-teacher-asks-save-your-homework-for-submission" title="Link to this heading">#</a></h3>
+<p>Run the cell below. It writes two files into this same folder – <code class="docutils literal notranslate"><span class="pre">chap16-homework.ipynb</span></code>
+and <code class="docutils literal notranslate"><span class="pre">chap16-homework.md</span></code> – containing everything from “Homework” above, including
+whatever you wrote and ran. Submit those two files, not the whole chapter.</p>
+<!-- apcsp:end --><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">working_in_python</span><span class="o">.</span><span class="n">write_homework_files</span><span class="p">(</span><span class="s2">&quot;chap16.ipynb&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<!-- apcsp:begin type="note" chapter="16" -->
+<hr class="docutils" />
 <p><strong>Working in Python</strong> — modified by Eric Brown for a high school Computer Science Principles class. Source and modifications: <a class="reference external" href="https://github.com/porttack/working-in-python">github.com/porttack/working-in-python</a></p>
 <hr class="docutils" />
 <!-- apcsp:end -->
@@ -1513,6 +1837,20 @@ We’ll start with a square <code class="docutils literal notranslate"><span cla
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">16.10.3. Exercise</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">16.10.4. Exercise</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">16.10.5. Exercise</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#homework">16.11. Homework</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-1-point-distance-to-do-1-or-2">16.11.1. Problem 1: Point.distance_to (do 1 or 2)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-2-rectangle-contains-do-1-or-2">16.11.2. Problem 2: Rectangle.contains (do 1 or 2)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-3-rectangle-moved">16.11.3. Problem 3: Rectangle.moved</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-4-debug-rectangle-eq">16.11.4. Problem 4: debug Rectangle.<strong>eq</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-5-reflection">16.11.5. Problem 5: reflection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-check">16.11.6. Time check</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extra-credit-do-two-rectangles-overlap">16.12. Extra credit: do two rectangles overlap?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finished-copy-your-work">16.12.1. Finished? Copy your work</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#or-if-your-teacher-asks-save-your-homework-for-submission">16.12.2. OR, if your teacher asks, save your homework for submission</a></li>
 </ul>
 </li>
 </ul>

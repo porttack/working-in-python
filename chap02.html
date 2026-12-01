@@ -444,7 +444,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-4-bad-comment-good-comment">2.11.4. Problem 4: bad comment, good comment</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-5-reflection">2.11.5. Problem 5: reflection</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finished-copy-your-work">2.11.6. Finished? Copy your work</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#or-save-your-homework-for-submission">2.11.7. OR save your homework for submission</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#or-if-your-teacher-asks-save-your-homework-for-submission">2.11.7. OR, if your teacher asks, save your homework for submission</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#standards-alignment">2.12. Standards alignment</a></li>
@@ -461,7 +461,7 @@
                   
   <!-- apcsp:begin type="note" chapter="02" -->
 <p><strong>Other Ways to open this chapter:</strong>
-<a class="reference external" href="https://python.porttack.com/jupyterlite-f6279f958e/notebooks/index.html?path=Chapter02-Variables-and-Statements.ipynb">JupyterLite</a> |
+<a class="reference external" href="https://python.porttack.com/jupyterlite-03e83c929b/notebooks/index.html?path=Chapter02-Variables-and-Statements.ipynb">JupyterLite</a> |
 <a class="reference external" href="https://colab.research.google.com/github/porttack/working-in-python/blob/v3/chapters/chap02.ipynb">Colab</a> |
 <a class="reference external" href="https://python.porttack.com/chap02.html?readonly">Read Only</a> |
 <a href="https://python.porttack.com/_sources/chap02.ipynb" download="chap02.ipynb">Download</a></p>
@@ -483,7 +483,7 @@
 }
 </style>
 <div id="chap02-jupyterlite-pane">
-<iframe src="jupyterlite-f6279f958e/notebooks/index.html?path=Chapter02-Variables-and-Statements.ipynb"></iframe>
+<iframe src="jupyterlite-03e83c929b/notebooks/index.html?path=Chapter02-Variables-and-Statements.ipynb"></iframe>
 </div>
 <script>
 (function () {
@@ -1030,27 +1030,28 @@ See if you can find out which is correct.</p>
 </section>
 <section id="homework">
 <h2><span class="section-number">2.11. </span>Homework<a class="headerlink" href="#homework" title="Link to this heading">#</a></h2>
-<p>These five problems are your homework for this chapter, about 35 minutes total.</p>
+<p>These five problems are your homework for this chapter, about 31 minutes total.</p>
 <!-- apcsp:end --><!-- apcsp:begin type="exercise" chapter="02" -->
 <section id="problem-1-trace-the-values">
 <h3><span class="section-number">2.11.1. </span>Problem 1: trace the values<a class="headerlink" href="#problem-1-trace-the-values" title="Link to this heading">#</a></h3>
-<p>Below is a short sequence of assignment statements. Before you run the cell, write down (in a comment above each line) what you think the value of each variable is <em>after</em> that line runs.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span>
+<p>The cell below has a short sequence of assignment statements. Before you run it, add a comment above each line with what you think the value of each variable is <em>after</em> that line runs.</p>
+<p>Then run the cell and check your predictions. If any were wrong, add a comment explaining what you missed.</p>
+<!-- apcsp:end --><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span>
 <span class="n">b</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="mi">2</span>
 <span class="n">a</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="mi">1</span>
 <span class="n">b</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="mi">2</span>
 </pre></div>
 </div>
-<p>Then run the cell and check your predictions. If any were wrong, add a comment explaining what you missed.</p>
-<!-- apcsp:end --><!-- apcsp:begin type="exercise" chapter="02" -->
+</div>
+</div>
+<!-- apcsp:begin type="exercise" chapter="02" -->
 </section>
 <section id="problem-2-python-as-a-calculator-math-class-edition">
 <h3><span class="section-number">2.11.2. </span>Problem 2: Python as a calculator, math-class edition<a class="headerlink" href="#problem-2-python-as-a-calculator-math-class-edition" title="Link to this heading">#</a></h3>
 <p><strong>Part a.</strong> A right triangle has legs of length 9 and 12. The Pythagorean theorem says the hypotenuse <code class="docutils literal notranslate"><span class="pre">c</span></code> satisfies <code class="docutils literal notranslate"><span class="pre">c**2</span> <span class="pre">=</span> <span class="pre">a**2</span> <span class="pre">+</span> <span class="pre">b**2</span></code>. Create variables <code class="docutils literal notranslate"><span class="pre">a</span></code> and <code class="docutils literal notranslate"><span class="pre">b</span></code> with these values, then compute <code class="docutils literal notranslate"><span class="pre">c</span></code> using <code class="docutils literal notranslate"><span class="pre">math.sqrt</span></code> and <code class="docutils literal notranslate"><span class="pre">**</span></code>. Display the result.</p>
 <p><strong>Part b.</strong> An isosceles triangle has two equal sides of length 10 and a base of length 12. The height from the top down to the base splits the triangle into two right triangles, each with a base of 6 – so it’s the same theorem again, with different numbers. Compute the height and store it in a variable named <code class="docutils literal notranslate"><span class="pre">height</span></code>. Display the result.</p>
-<p><strong>Part c.</strong> A ramp is 20 feet long and makes a 30-degree angle with the ground. The height it rises is <code class="docutils literal notranslate"><span class="pre">length</span> <span class="pre">*</span> <span class="pre">sin(angle)</span></code>.</p>
-<p>One catch: <code class="docutils literal notranslate"><span class="pre">math.sin</span></code> expects the angle in radians, not degrees, so convert first with <code class="docutils literal notranslate"><span class="pre">math.radians</span></code>. Compute the height the ramp rises, then compute how far it extends horizontally along the ground using <code class="docutils literal notranslate"><span class="pre">math.cos</span></code> the same way.</p>
-<p>Note: the height won’t come out to a perfectly clean <code class="docutils literal notranslate"><span class="pre">10.0</span></code> – you’ll get something like <code class="docutils literal notranslate"><span class="pre">9.999999999999998</span></code>. That’s the same floating-point-imprecision effect from the chapter’s own trig-identity exercise, not a mistake in your code.</p>
 <!-- apcsp:end --><!-- apcsp:begin type="exercise" chapter="02" -->
 </section>
 <section id="problem-3-arguments-and-typeerror">
@@ -1068,13 +1069,14 @@ See if you can find out which is correct.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">temp</span> <span class="o">=</span> <span class="mf">98.6</span>
 </pre></div>
 </div>
-<p>Write two versions of this line below, each with a different comment: one that’s redundant with the code (like the chapter’s <code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">=</span> <span class="pre">8</span>&#160; <span class="pre">#</span> <span class="pre">assign</span> <span class="pre">8</span> <span class="pre">to</span> <span class="pre">v</span></code> example), and one that adds real information the code doesn’t already show.</p>
+<p>Below, write two versions of this line, each in its own cell: one with a comment that’s redundant with the code (like the chapter’s <code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">=</span> <span class="pre">8</span>&#160; <span class="pre">#</span> <span class="pre">assign</span> <span class="pre">8</span> <span class="pre">to</span> <span class="pre">v</span></code> example), and one with a comment that adds real information the code doesn’t already show.</p>
 <!-- apcsp:end --><!-- apcsp:begin type="exercise" chapter="02" -->
 </section>
 <section id="problem-5-reflection">
 <h3><span class="section-number">2.11.5. </span>Problem 5: reflection<a class="headerlink" href="#problem-5-reflection" title="Link to this heading">#</a></h3>
 <p>Of the three error types from this chapter – syntax, runtime, and semantic – which do you think would be hardest to notice you’d made? Why?</p>
-<!-- apcsp:end --><!-- apcsp:begin type="note" chapter="02" -->
+<!-- apcsp:end --><p><em>Type your answer here.</em></p>
+<!-- apcsp:begin type="note" chapter="02" -->
 </section>
 <section id="finished-copy-your-work">
 <h3><span class="section-number">2.11.6. </span>Finished? Copy your work<a class="headerlink" href="#finished-copy-your-work" title="Link to this heading">#</a></h3>
@@ -1091,8 +1093,8 @@ the button either way, it detects which one you are in.</p>
 </div>
 <!-- apcsp:begin type="note" chapter="02" -->
 </section>
-<section id="or-save-your-homework-for-submission">
-<h3><span class="section-number">2.11.7. </span>OR save your homework for submission<a class="headerlink" href="#or-save-your-homework-for-submission" title="Link to this heading">#</a></h3>
+<section id="or-if-your-teacher-asks-save-your-homework-for-submission">
+<h3><span class="section-number">2.11.7. </span>OR, if your teacher asks, save your homework for submission<a class="headerlink" href="#or-if-your-teacher-asks-save-your-homework-for-submission" title="Link to this heading">#</a></h3>
 <p>Run the cell below. It writes two files into this same folder – <code class="docutils literal notranslate"><span class="pre">chap02-homework.ipynb</span></code>
 and <code class="docutils literal notranslate"><span class="pre">chap02-homework.md</span></code> – containing everything from “Homework” above, including
 whatever you wrote and ran. Submit those two files, not the whole chapter.</p>
@@ -1214,7 +1216,7 @@ whatever you wrote and ran. Submit those two files, not the whole chapter.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-4-bad-comment-good-comment">2.11.4. Problem 4: bad comment, good comment</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-5-reflection">2.11.5. Problem 5: reflection</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finished-copy-your-work">2.11.6. Finished? Copy your work</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#or-save-your-homework-for-submission">2.11.7. OR save your homework for submission</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#or-if-your-teacher-asks-save-your-homework-for-submission">2.11.7. OR, if your teacher asks, save your homework for submission</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#standards-alignment">2.12. Standards alignment</a></li>

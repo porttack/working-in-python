@@ -437,6 +437,22 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">14.11.3. Exercise</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#homework">14.12. Homework</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-1-time-to-minutes">14.12.1. Problem 1: time_to_minutes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-2-format-time-12h">14.12.2. Problem 2: format_time_12h</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-3-rewind-a-modifier">14.12.3. Problem 3: rewind (a modifier)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-4-debug-add-hour">14.12.4. Problem 4: debug add_hour</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-5-seconds-to-hms">14.12.5. Problem 5: seconds_to_hms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-6-time-to-dict">14.12.6. Problem 6: time_to_dict</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-7-reflection">14.12.7. Problem 7: reflection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-check">14.12.8. Time check</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extra-credit-the-halfway-time">14.13. Extra credit: the halfway time</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finished-copy-your-work">14.13.1. Finished? Copy your work</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#or-if-your-teacher-asks-save-your-homework-for-submission">14.13.2. OR, if your teacher asks, save your homework for submission</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -448,10 +464,65 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <p>You can order print and ebook versions of <em>Think Python 3e</em> from
-<a class="reference external" href="https://bookshop.org/a/98697/9781098155438">Bookshop.org</a> and
-<a class="reference external" href="https://www.amazon.com/_/dp/1098155432?smid=ATVPDKIKX0DER&amp;amp;_encoding=UTF8&amp;amp;tag=oreilly20-20&amp;amp;_encoding=UTF8&amp;amp;tag=greenteapre01-20&amp;amp;linkCode=ur2&amp;amp;linkId=e2a529f94920295d27ec8a06e757dc7c&amp;amp;camp=1789&amp;amp;creative=9325">Amazon</a>.</p>
-<div class="cell docutils container">
+  <!-- apcsp:begin type="note" chapter="14" -->
+<p><strong>Other Ways to open this chapter:</strong>
+<a class="reference external" href="https://python.porttack.com/jupyterlite-03e83c929b/notebooks/index.html?path=Chapter14-Classes-and-Functions.ipynb">JupyterLite</a> |
+<a class="reference external" href="https://colab.research.google.com/github/porttack/working-in-python/blob/v3/chapters/chap14.ipynb">Colab</a> |
+<a class="reference external" href="https://python.porttack.com/chap14.html?readonly">Read Only</a> |
+<a href="https://python.porttack.com/_sources/chap14.ipynb" download="chap14.ipynb">Download</a></p>
+<!-- apcsp:end --><!-- apcsp:begin type="note" chapter="14" -->
+<p id="chap14-jupyterlite-note"><em>Ignore this cell — used when running JupyterLite.</em></p>
+<style>
+#pst-secondary-sidebar { display: none !important; }
+#chap14-jupyterlite-pane {
+  display: none;
+  height: 600px;
+  background: #fff;
+  overflow: hidden;
+}
+#chap14-jupyterlite-pane iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+</style>
+<div id="chap14-jupyterlite-pane">
+<iframe src="jupyterlite-03e83c929b/notebooks/index.html?path=Chapter14-Classes-and-Functions.ipynb"></iframe>
+</div>
+<script>
+(function () {
+  var note = document.getElementById("chap14-jupyterlite-note");
+  var pane = document.getElementById("chap14-jupyterlite-pane");
+  if (!pane) return;
+  if (new URLSearchParams(location.search).has("readonly")) {
+    pane.style.display = "none";
+    if (note) note.style.display = "none";
+    return;
+  }
+  var sidebar = document.getElementById("pst-primary-sidebar");
+  if (!sidebar) return;
+  // Only take over the viewport when running inside the Sphinx book site,
+  // where the primary sidebar this pane is docked next to actually exists.
+  // height:auto (rather than the 600px stylesheet fallback, which only
+  // exists for contexts where this script never runs, e.g. viewing the raw
+  // notebook in VS Code) lets top+bottom determine the height, so the pane
+  // fills the whole right side, not a fixed 600px slice of it.
+  pane.style.display = "block";
+  pane.style.position = "fixed";
+  pane.style.top = "0";
+  pane.style.right = "0";
+  pane.style.bottom = "0";
+  pane.style.height = "auto";
+  pane.style.zIndex = "2000";
+  function positionPane() {
+    pane.style.left = sidebar.getBoundingClientRect().right + "px";
+  }
+  new ResizeObserver(positionPane).observe(sidebar);
+  positionPane();
+})();
+</script>
+<!-- apcsp:end --><div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">os.path</span><span class="w"> </span><span class="kn">import</span> <span class="n">basename</span><span class="p">,</span> <span class="n">exists</span>
 
@@ -610,6 +681,7 @@ For example, the following function takes a <code class="docutils literal notran
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">print_time</span><span class="p">(</span><span class="n">time</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Print a Time object as hh:mm:ss.&quot;&quot;&quot;</span>
     <span class="n">s</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">hour</span><span class="si">:</span><span class="s1">02d</span><span class="si">}</span><span class="s1">:</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">minute</span><span class="si">:</span><span class="s1">02d</span><span class="si">}</span><span class="s1">:</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">second</span><span class="si">:</span><span class="s1">02d</span><span class="si">}</span><span class="s1">&#39;</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
 </pre></div>
@@ -631,6 +703,7 @@ For example, the following function takes a <code class="docutils literal notran
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">make_time</span><span class="p">(</span><span class="n">hour</span><span class="p">,</span> <span class="n">minute</span><span class="p">,</span> <span class="n">second</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Make and return a Time object with the given hour, minute and second.&quot;&quot;&quot;</span>
     <span class="n">time</span> <span class="o">=</span> <span class="n">Time</span><span class="p">()</span>
     <span class="n">time</span><span class="o">.</span><span class="n">hour</span> <span class="o">=</span> <span class="n">hour</span>
     <span class="n">time</span><span class="o">.</span><span class="n">minute</span> <span class="o">=</span> <span class="n">minute</span>
@@ -679,6 +752,7 @@ What time will the movie end?</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">increment_time</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">minutes</span><span class="p">,</span> <span class="n">seconds</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Add hours, minutes and seconds to time. Changes time itself.&quot;&quot;&quot;</span>
     <span class="n">time</span><span class="o">.</span><span class="n">hour</span> <span class="o">+=</span> <span class="n">hours</span>
     <span class="n">time</span><span class="o">.</span><span class="n">minute</span> <span class="o">+=</span> <span class="n">minutes</span>
     <span class="n">time</span><span class="o">.</span><span class="n">second</span> <span class="o">+=</span> <span class="n">seconds</span>
@@ -737,6 +811,14 @@ What time will the movie end?</p>
 <p>This function works, but after it runs, we’re left with a variable named <code class="docutils literal notranslate"><span class="pre">start</span></code> that refers to an object that represents the <em>end</em> time, and we no longer have an object that represents the start time.
 It would be better to leave <code class="docutils literal notranslate"><span class="pre">start</span></code> unchanged and make a new object to represent the end time.
 We can do that by copying <code class="docutils literal notranslate"><span class="pre">start</span></code> and modifying the copy.</p>
+<p>Objects like <code class="docutils literal notranslate"><span class="pre">Time</span></code> are <strong>mutable</strong>, which means you can change them after they are made.
+That’s why <code class="docutils literal notranslate"><span class="pre">increment_time</span></code> can change <code class="docutils literal notranslate"><span class="pre">start</span></code> through the alias <code class="docutils literal notranslate"><span class="pre">time</span></code>.</p>
+<p>Not every type works this way.
+Integers, floats, strings and tuples are <strong>immutable</strong>: once one is made, it can never change, and you can only make a new one.
+For example, <code class="docutils literal notranslate"><span class="pre">'hello'[0]</span> <span class="pre">=</span> <span class="pre">'j'</span></code> is an error, and <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">+=</span> <span class="pre">1</span></code> doesn’t change the integer in <code class="docutils literal notranslate"><span class="pre">x</span></code>, it makes a new integer for <code class="docutils literal notranslate"><span class="pre">x</span></code> to refer to.
+A <strong>tuple</strong> is just a list that is immutable: you can read its items by index and loop over it, but you can’t add, remove or change items.
+Lists, dictionaries and the objects you define are mutable.</p>
+<p>This matters for functions: a function can only change its argument if the argument is mutable.</p>
 </section>
 <section id="copying">
 <h2><span class="section-number">14.5. </span>Copying<a class="headerlink" href="#copying" title="Link to this heading">#</a></h2>
@@ -801,6 +883,7 @@ It makes a copy of the original object, uses <code class="docutils literal notra
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">add_time</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">minutes</span><span class="p">,</span> <span class="n">seconds</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a new Time that is hours, minutes and seconds after time. Does not change time.&quot;&quot;&quot;</span>
     <span class="n">total</span> <span class="o">=</span> <span class="n">copy</span><span class="p">(</span><span class="n">time</span><span class="p">)</span>
     <span class="n">increment_time</span><span class="p">(</span><span class="n">total</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">minutes</span><span class="p">,</span> <span class="n">seconds</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">total</span>
@@ -826,7 +909,7 @@ And we can confirm that <code class="docutils literal notranslate"><span class="
 </div>
 </div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">add_time</span></code> is a <strong>pure function</strong> because it does not modify any of the objects passed to it as arguments and its only effect is to return a value.</p>
+<p><code class="docutils literal notranslate"><span class="pre">add_time</span></code> is a <strong>pure function</strong> because it does not modify (mutate) any of the objects passed to it as arguments and its only effect is to return a value: it doesn’t print anything or change anything else. A function like <code class="docutils literal notranslate"><span class="pre">increment_time</span></code>, which changes the object you give it, is called a <strong>modifier</strong>.</p>
 <p>Anything that can be done with impure functions can also be done with pure functions.
 In fact, some programming languages only allow pure functions.
 Programs that use pure functions might be less error-prone, but impure functions are sometimes convenient and can be more efficient.</p>
@@ -853,6 +936,7 @@ The problem is that <code class="docutils literal notranslate"><span class="pre"
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">increment_time</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">minutes</span><span class="p">,</span> <span class="n">seconds</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Add hours, minutes and seconds to time, carrying when the seconds or minutes reach 60. Changes time itself.&quot;&quot;&quot;</span>
     <span class="n">time</span><span class="o">.</span><span class="n">hour</span> <span class="o">+=</span> <span class="n">hours</span>
     <span class="n">time</span><span class="o">.</span><span class="n">minute</span> <span class="o">+=</span> <span class="n">minutes</span>
     <span class="n">time</span><span class="o">.</span><span class="n">second</span> <span class="o">+=</span> <span class="n">seconds</span>
@@ -911,6 +995,11 @@ We can use <code class="docutils literal notranslate"><span class="pre">divmod</
 </div>
 </div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">divmod</span></code> gives back two values, the quotient and the remainder.
+Python packs them together in a <strong>tuple</strong>, which is like a list that can’t be changed (see the section on mutable objects above).
+The assignment <code class="docutils literal notranslate"><span class="pre">carry,</span> <span class="pre">end.minute</span> <span class="pre">=</span> <span class="pre">divmod(end.minute,</span> <span class="pre">60)</span></code> <strong>unpacks</strong> the tuple: the first value goes into <code class="docutils literal notranslate"><span class="pre">carry</span></code> and the second goes into <code class="docutils literal notranslate"><span class="pre">end.minute</span></code>.
+Otherwise, a function that returns two values works the same as any other function.
+You can also keep the tuple whole, as in <code class="docutils literal notranslate"><span class="pre">result</span> <span class="pre">=</span> <span class="pre">divmod(132,</span> <span class="pre">60)</span></code>, and get the items with <code class="docutils literal notranslate"><span class="pre">result[0]</span></code> and <code class="docutils literal notranslate"><span class="pre">result[1]</span></code>.</p>
 <p>Now <code class="docutils literal notranslate"><span class="pre">minute</span></code> is correct, and we can add the hours to <code class="docutils literal notranslate"><span class="pre">hour</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -925,6 +1014,7 @@ We can do the same thing with <code class="docutils literal notranslate"><span c
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">increment_time</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">minutes</span><span class="p">,</span> <span class="n">seconds</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Add hours, minutes and seconds to time, carrying into the next unit. Changes time itself.&quot;&quot;&quot;</span>
     <span class="n">time</span><span class="o">.</span><span class="n">hour</span> <span class="o">+=</span> <span class="n">hours</span>
     <span class="n">time</span><span class="o">.</span><span class="n">minute</span> <span class="o">+=</span> <span class="n">minutes</span>
     <span class="n">time</span><span class="o">.</span><span class="n">second</span> <span class="o">+=</span> <span class="n">seconds</span>
@@ -964,6 +1054,7 @@ When we wrote <code class="docutils literal notranslate"><span class="pre">incre
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">time_to_int</span><span class="p">(</span><span class="n">time</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the number of seconds since midnight.&quot;&quot;&quot;</span>
     <span class="n">minutes</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">hour</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">+</span> <span class="n">time</span><span class="o">.</span><span class="n">minute</span>
     <span class="n">seconds</span> <span class="o">=</span> <span class="n">minutes</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">+</span> <span class="n">time</span><span class="o">.</span><span class="n">second</span>
     <span class="k">return</span> <span class="n">seconds</span>
@@ -982,10 +1073,12 @@ For example, <code class="docutils literal notranslate"><span class="pre">01:01:
 </div>
 </div>
 </div>
-<p>And here’s a function that goes in the other direction – converting an integer to a <code class="docutils literal notranslate"><span class="pre">Time</span></code> object – using the <code class="docutils literal notranslate"><span class="pre">divmod</span></code> function.</p>
+<p>And here’s a function that goes in the other direction – converting an integer to a <code class="docutils literal notranslate"><span class="pre">Time</span></code> object – using the <code class="docutils literal notranslate"><span class="pre">divmod</span></code> function.
+Both <code class="docutils literal notranslate"><span class="pre">divmod</span></code> lines unpack a tuple, the same way as before.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">int_to_time</span><span class="p">(</span><span class="n">seconds</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a Time object for a number of seconds since midnight.&quot;&quot;&quot;</span>
     <span class="n">minute</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">seconds</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
     <span class="n">hour</span><span class="p">,</span> <span class="n">minute</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">minute</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">make_time</span><span class="p">(</span><span class="n">hour</span><span class="p">,</span> <span class="n">minute</span><span class="p">,</span> <span class="n">second</span><span class="p">)</span>
@@ -1006,6 +1099,7 @@ For example, <code class="docutils literal notranslate"><span class="pre">01:01:
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">add_time</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">hours</span><span class="p">,</span> <span class="n">minutes</span><span class="p">,</span> <span class="n">seconds</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a new Time that is hours, minutes and seconds after time. Does not change time.&quot;&quot;&quot;</span>
     <span class="n">duration</span> <span class="o">=</span> <span class="n">make_time</span><span class="p">(</span><span class="n">hours</span><span class="p">,</span> <span class="n">minutes</span><span class="p">,</span> <span class="n">seconds</span><span class="p">)</span>
     <span class="n">seconds</span> <span class="o">=</span> <span class="n">time_to_int</span><span class="p">(</span><span class="n">time</span><span class="p">)</span> <span class="o">+</span> <span class="n">time_to_int</span><span class="p">(</span><span class="n">duration</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">int_to_time</span><span class="p">(</span><span class="n">seconds</span><span class="p">)</span>
@@ -1158,6 +1252,7 @@ A way of developing programs with more careful planning that prototype and patch
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">doctest</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_docstring_examples</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">run_doctests</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run the doctests in func&#39;s docstring.&quot;&quot;&quot;</span>
     <span class="n">run_docstring_examples</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="nb">globals</span><span class="p">(),</span> <span class="n">name</span><span class="o">=</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
 
 <span class="n">run_doctests</span><span class="p">(</span><span class="n">subtract_time</span><span class="p">)</span>
@@ -1217,6 +1312,7 @@ A way of developing programs with more careful planning that prototype and patch
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">make_date</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">day</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Make and return a Date object with the given year, month and day.&quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="kc">None</span>
 </pre></div>
 </div>
@@ -1241,6 +1337,7 @@ A way of developing programs with more careful planning that prototype and patch
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">print_date</span><span class="p">(</span><span class="n">date</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Print a Date object in a readable format.&quot;&quot;&quot;</span>
     <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -1258,6 +1355,7 @@ A way of developing programs with more careful planning that prototype and patch
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">is_after</span><span class="p">(</span><span class="n">date1</span><span class="p">,</span> <span class="n">date2</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return True if date1 is later than date2.&quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="kc">None</span>
 </pre></div>
 </div>
@@ -1278,7 +1376,284 @@ A way of developing programs with more careful planning that prototype and patch
 </div>
 </div>
 </div>
+<!-- apcsp:begin type="exercise" chapter="14" -->
+</section>
+</section>
+<section id="homework">
+<h2><span class="section-number">14.12. </span>Homework<a class="headerlink" href="#homework" title="Link to this heading">#</a></h2>
+<p>Required work is all seven problems, about 50 minutes total. The time check below must be filled in. The extra credit at the end is optional and never substitutes for a required problem.</p>
+<p>Every function you write in this section needs a docstring, the same as chapter 4 on. The docstrings and doctests are already written for you below, so write the bodies. Use <code class="docutils literal notranslate"><span class="pre">run_doctests</span></code> (defined in the next cell) to check your work before you submit.</p>
+<p>Note: the exercises above (<code class="docutils literal notranslate"><span class="pre">subtract_time</span></code>, <code class="docutils literal notranslate"><span class="pre">is_after</span></code>, and the <code class="docutils literal notranslate"><span class="pre">Date</span></code> class and its functions) are practice. They aren’t graded. This is the graded homework.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">doctest</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_docstring_examples</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">copy</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">run_doctests</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run the doctests in func&#39;s docstring.&quot;&quot;&quot;</span>
+    <span class="n">run_docstring_examples</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="nb">globals</span><span class="p">(),</span> <span class="n">name</span><span class="o">=</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="problem-1-time-to-minutes">
+<h3><span class="section-number">14.12.1. </span>Problem 1: time_to_minutes<a class="headerlink" href="#problem-1-time-to-minutes" title="Link to this heading">#</a></h3>
+<p>Write a function called <code class="docutils literal notranslate"><span class="pre">time_to_minutes</span></code> that takes a <code class="docutils literal notranslate"><span class="pre">Time</span></code> object and returns how many whole minutes have passed since midnight. Ignore the seconds. The docstring and its doctests are already written below; write only the body.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">time_to_minutes</span><span class="p">(</span><span class="n">time</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the number of whole minutes since midnight. Ignore the seconds.</span>
+
+<span class="sd">    &gt;&gt;&gt; time_to_minutes(make_time(1, 30, 0))</span>
+<span class="sd">    90</span>
+<span class="sd">    &gt;&gt;&gt; time_to_minutes(make_time(0, 0, 59))</span>
+<span class="sd">    0</span>
+<span class="sd">    &gt;&gt;&gt; time_to_minutes(make_time(23, 59, 59))</span>
+<span class="sd">    1439</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Solution goes here</span>
+
+
+<span class="n">run_doctests</span><span class="p">(</span><span class="n">time_to_minutes</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="problem-2-format-time-12h">
+<h3><span class="section-number">14.12.2. </span>Problem 2: format_time_12h<a class="headerlink" href="#problem-2-format-time-12h" title="Link to this heading">#</a></h3>
+<p>Write a function called <code class="docutils literal notranslate"><span class="pre">format_time_12h</span></code> that takes a <code class="docutils literal notranslate"><span class="pre">Time</span></code> object and returns a string on a 12-hour clock, like <code class="docutils literal notranslate"><span class="pre">'3:05</span> <span class="pre">PM'</span></code>. There is no leading zero on the hour, the minute always has two digits, and you ignore the seconds. Midnight is <code class="docutils literal notranslate"><span class="pre">12:00</span> <span class="pre">AM</span></code> and noon is <code class="docutils literal notranslate"><span class="pre">12:00</span> <span class="pre">PM</span></code>. The docstring and its doctests are already written below; write only the body.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">format_time_12h</span><span class="p">(</span><span class="n">time</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the time as a string on a 12-hour clock. Ignore the seconds.</span>
+
+<span class="sd">    &gt;&gt;&gt; format_time_12h(make_time(15, 5, 0))</span>
+<span class="sd">    &#39;3:05 PM&#39;</span>
+<span class="sd">    &gt;&gt;&gt; format_time_12h(make_time(0, 30, 0))</span>
+<span class="sd">    &#39;12:30 AM&#39;</span>
+<span class="sd">    &gt;&gt;&gt; format_time_12h(make_time(12, 0, 0))</span>
+<span class="sd">    &#39;12:00 PM&#39;</span>
+<span class="sd">    &gt;&gt;&gt; format_time_12h(make_time(9, 7, 0))</span>
+<span class="sd">    &#39;9:07 AM&#39;</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Solution goes here</span>
+
+
+<span class="n">run_doctests</span><span class="p">(</span><span class="n">format_time_12h</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="problem-3-rewind-a-modifier">
+<h3><span class="section-number">14.12.3. </span>Problem 3: rewind (a modifier)<a class="headerlink" href="#problem-3-rewind-a-modifier" title="Link to this heading">#</a></h3>
+<p>The chapter’s <code class="docutils literal notranslate"><span class="pre">increment_time</span></code> is a <strong>modifier</strong>: a function that changes (mutates) the object you hand it, the opposite of a pure function. Write a modifier called <code class="docutils literal notranslate"><span class="pre">rewind</span></code> that takes a <code class="docutils literal notranslate"><span class="pre">Time</span></code> object and a number of minutes, and moves the time <strong>back</strong> by that many minutes, wrapping around midnight. It changes the object itself and returns nothing.</p>
+<p>Hint: the <code class="docutils literal notranslate"><span class="pre">%</span></code> operator gives the remainder after division, and it never gives a negative answer here. <code class="docutils literal notranslate"><span class="pre">-600</span> <span class="pre">%</span> <span class="pre">86400</span></code> is <code class="docutils literal notranslate"><span class="pre">85800</span></code>. There are 86400 seconds in a day, and you already have <code class="docutils literal notranslate"><span class="pre">time_to_int</span></code> and <code class="docutils literal notranslate"><span class="pre">int_to_time</span></code>. The docstring and its doctests are already written below; write only the body.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">rewind</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">minutes</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Move time back by minutes, wrapping around midnight. Change time itself.</span>
+
+<span class="sd">    &gt;&gt;&gt; t = make_time(9, 40, 0)</span>
+<span class="sd">    &gt;&gt;&gt; rewind(t, 40)</span>
+<span class="sd">    &gt;&gt;&gt; print_time(t)</span>
+<span class="sd">    09:00:00</span>
+<span class="sd">    &gt;&gt;&gt; t = make_time(0, 10, 0)</span>
+<span class="sd">    &gt;&gt;&gt; rewind(t, 20)</span>
+<span class="sd">    &gt;&gt;&gt; print_time(t)</span>
+<span class="sd">    23:50:00</span>
+<span class="sd">    &gt;&gt;&gt; rewind(t, 30)</span>
+<span class="sd">    &gt;&gt;&gt; print_time(t)</span>
+<span class="sd">    23:20:00</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Solution goes here</span>
+
+
+<span class="n">run_doctests</span><span class="p">(</span><span class="n">rewind</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>A movie ends at 11:15 PM and runs 143 minutes. Use <code class="docutils literal notranslate"><span class="pre">rewind</span></code> to find when it started.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">end</span> <span class="o">=</span> <span class="n">make_time</span><span class="p">(</span><span class="mi">23</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="c1"># Solution goes here</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>If your function is right, the start time is <code class="docutils literal notranslate"><span class="pre">20:52:00</span></code>.</p>
+</section>
+<section id="problem-4-debug-add-hour">
+<h3><span class="section-number">14.12.4. </span>Problem 4: debug add_hour<a class="headerlink" href="#problem-4-debug-add-hour" title="Link to this heading">#</a></h3>
+<p>The function below is supposed to be a <strong>pure function</strong>: a function that does not change (mutate) any object you give it, and whose only effect is the value it returns. It should return a new <code class="docutils literal notranslate"><span class="pre">Time</span></code> one hour later and leave the original alone. Its doctests are correct. Run them, read the failure report, and fix the <strong>function</strong> so all tests pass. Do not change the docstring. (You can assume the time is before 11 PM.)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">add_hour</span><span class="p">(</span><span class="n">time</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a new Time one hour later than time. Do not change time itself.</span>
+
+<span class="sd">    &gt;&gt;&gt; t = make_time(9, 0, 0)</span>
+<span class="sd">    &gt;&gt;&gt; later = add_hour(t)</span>
+<span class="sd">    &gt;&gt;&gt; print_time(later)</span>
+<span class="sd">    10:00:00</span>
+<span class="sd">    &gt;&gt;&gt; print_time(t)</span>
+<span class="sd">    09:00:00</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">later</span> <span class="o">=</span> <span class="n">time</span>
+    <span class="n">later</span><span class="o">.</span><span class="n">hour</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">later</span>
+
+
+<span class="n">run_doctests</span><span class="p">(</span><span class="n">add_hour</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="problem-5-seconds-to-hms">
+<h3><span class="section-number">14.12.5. </span>Problem 5: seconds_to_hms<a class="headerlink" href="#problem-5-seconds-to-hms" title="Link to this heading">#</a></h3>
+<p>Write a function called <code class="docutils literal notranslate"><span class="pre">seconds_to_hms</span></code> that takes a number of seconds and returns the hours, minutes and seconds it adds up to, as <strong>three values in a list or a tuple</strong>: your choice. For <code class="docutils literal notranslate"><span class="pre">3661</span></code> seconds the answer is 1 hour, 1 minute and 1 second. You don’t need to handle more than one day.</p>
+<p>Remember that <code class="docutils literal notranslate"><span class="pre">divmod</span></code> returns two values at once, packed in a <strong>tuple</strong>. A tuple is just an immutable list: you can read it like a list, but you can’t change it. You can use <code class="docutils literal notranslate"><span class="pre">divmod</span></code> twice here. The doctests unpack your result into three variables, so they work with a list or a tuple. The docstring and its doctests are already written; write only the body.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">seconds_to_hms</span><span class="p">(</span><span class="n">seconds</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the hours, minutes and seconds in a number of seconds, as a list or tuple.</span>
+
+<span class="sd">    &gt;&gt;&gt; h, m, s = seconds_to_hms(3661)</span>
+<span class="sd">    &gt;&gt;&gt; print(h, m, s)</span>
+<span class="sd">    1 1 1</span>
+<span class="sd">    &gt;&gt;&gt; h, m, s = seconds_to_hms(5520)</span>
+<span class="sd">    &gt;&gt;&gt; print(h, m, s)</span>
+<span class="sd">    1 32 0</span>
+<span class="sd">    &gt;&gt;&gt; h, m, s = seconds_to_hms(86399)</span>
+<span class="sd">    &gt;&gt;&gt; print(h, m, s)</span>
+<span class="sd">    23 59 59</span>
+<span class="sd">    &gt;&gt;&gt; h, m, s = seconds_to_hms(0)</span>
+<span class="sd">    &gt;&gt;&gt; print(h, m, s)</span>
+<span class="sd">    0 0 0</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Solution goes here</span>
+
+
+<span class="n">run_doctests</span><span class="p">(</span><span class="n">seconds_to_hms</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="problem-6-time-to-dict">
+<h3><span class="section-number">14.12.6. </span>Problem 6: time_to_dict<a class="headerlink" href="#problem-6-time-to-dict" title="Link to this heading">#</a></h3>
+<p>Write a function called <code class="docutils literal notranslate"><span class="pre">time_to_dict</span></code> that takes a <code class="docutils literal notranslate"><span class="pre">Time</span></code> object and returns a <strong>dictionary</strong> with the keys <code class="docutils literal notranslate"><span class="pre">'hour'</span></code>, <code class="docutils literal notranslate"><span class="pre">'minute'</span></code> and <code class="docutils literal notranslate"><span class="pre">'second'</span></code>, whose values are the object’s attributes. For 9:40:05 it returns <code class="docutils literal notranslate"><span class="pre">{'hour':</span> <span class="pre">9,</span> <span class="pre">'minute':</span> <span class="pre">40,</span> <span class="pre">'second':</span> <span class="pre">5}</span></code>. After that, you read a value with <code class="docutils literal notranslate"><span class="pre">d['minute']</span></code> instead of <code class="docutils literal notranslate"><span class="pre">time.minute</span></code>. The docstring and its doctests are already written; write only the body.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">time_to_dict</span><span class="p">(</span><span class="n">time</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a dict with the keys &#39;hour&#39;, &#39;minute&#39; and &#39;second&#39; for a Time object.</span>
+
+<span class="sd">    &gt;&gt;&gt; d = time_to_dict(make_time(9, 40, 5))</span>
+<span class="sd">    &gt;&gt;&gt; d == {&#39;hour&#39;: 9, &#39;minute&#39;: 40, &#39;second&#39;: 5}</span>
+<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; d[&#39;minute&#39;]</span>
+<span class="sd">    40</span>
+<span class="sd">    &gt;&gt;&gt; d[&#39;hour&#39;], d[&#39;minute&#39;], d[&#39;second&#39;]</span>
+<span class="sd">    (9, 40, 5)</span>
+<span class="sd">    &gt;&gt;&gt; len(time_to_dict(make_time(0, 0, 0)))</span>
+<span class="sd">    3</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Solution goes here</span>
+
+
+<span class="n">run_doctests</span><span class="p">(</span><span class="n">time_to_dict</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="problem-7-reflection">
+<h3><span class="section-number">14.12.7. </span>Problem 7: reflection<a class="headerlink" href="#problem-7-reflection" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">add_time</span></code> is a pure function and <code class="docutils literal notranslate"><span class="pre">increment_time</span></code> is a modifier. Give one situation where you would rather use a modifier than a pure function, and say what the pure version would cost you in that situation. (Think about what each one has to do with the original object.)</p>
+<p>Answer in the markdown cell below.</p>
+<p><em>Type your answer here.</em></p>
+</section>
+<section id="time-check">
+<h3><span class="section-number">14.12.8. </span>Time check<a class="headerlink" href="#time-check" title="Link to this heading">#</a></h3>
+<p>This is graded on being filled in, not on the numbers. There’s no right answer, and low numbers don’t score better. If this chapter took you three hours, I need to know that. These are estimates: nobody expects you to have timed yourself, so a rough number is exactly what’s wanted.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Fill this in before you submit. Rough estimates are fine, and low numbers</span>
+<span class="c1"># don&#39;t score better. Don&#39;t count time on the extra credit below.</span>
+<span class="c1"># chapter_minutes -&gt; reading the chapter and its practice exercises</span>
+<span class="c1"># extra_exercises_minutes -&gt; the seven numbered problems above</span>
+<span class="c1"># longest -&gt; which problem took longest, e.g. 1</span>
+<span class="n">chapter_minutes</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">extra_exercises_minutes</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">longest</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">working_in_python</span><span class="w"> </span><span class="kn">import</span> <span class="n">time_check</span>
+<span class="n">time_check</span><span class="p">(</span><span class="n">chapter_minutes</span><span class="p">,</span> <span class="n">extra_exercises_minutes</span><span class="p">,</span> <span class="n">longest</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="extra-credit-the-halfway-time">
+<h2><span class="section-number">14.13. </span>Extra credit: the halfway time<a class="headerlink" href="#extra-credit-the-halfway-time" title="Link to this heading">#</a></h2>
+<p>Worth 0.5 points. Open to you once you’ve finished the seven required problems above; never a substitute for any of them.</p>
+<p>Write a pure function called <code class="docutils literal notranslate"><span class="pre">halfway</span></code> that takes two <code class="docutils literal notranslate"><span class="pre">Time</span></code> objects and returns a new <code class="docutils literal notranslate"><span class="pre">Time</span></code> exactly halfway between them, rounded down to a whole second. Use <code class="docutils literal notranslate"><span class="pre">time_to_int</span></code> and <code class="docutils literal notranslate"><span class="pre">int_to_time</span></code>. The docstring and its doctests are already written; write only the body.</p>
+<p>Then answer in the markdown cell below: why did working in seconds make this easier than working with hours, minutes and seconds separately?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">halfway</span><span class="p">(</span><span class="n">t1</span><span class="p">,</span> <span class="n">t2</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a new Time halfway between t1 and t2, rounded down to a whole second.</span>
+
+<span class="sd">    &gt;&gt;&gt; print_time(halfway(make_time(10, 0, 0), make_time(12, 0, 0)))</span>
+<span class="sd">    11:00:00</span>
+<span class="sd">    &gt;&gt;&gt; print_time(halfway(make_time(9, 20, 0), make_time(11, 59, 1)))</span>
+<span class="sd">    10:39:30</span>
+<span class="sd">    &gt;&gt;&gt; print_time(halfway(make_time(0, 0, 0), make_time(0, 0, 1)))</span>
+<span class="sd">    00:00:00</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Solution goes here</span>
+
+
+<span class="n">run_doctests</span><span class="p">(</span><span class="n">halfway</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><em>Type your answer here.</em></p>
+<!-- apcsp:end --><!-- apcsp:begin type="note" chapter="14" -->
+<section id="finished-copy-your-work">
+<h3><span class="section-number">14.13.1. </span>Finished? Copy your work<a class="headerlink" href="#finished-copy-your-work" title="Link to this heading">#</a></h3>
+<p>This isn’t part of the problems above. It’s a tool. Run the cell below to copy your
+Homework section (including anything you’ve run) as rich text, so it pastes into a
+document already formatted. Works in JupyterLite and in VS Code/a Codespace – click
+the button either way, it detects which one you are in.</p>
+<!-- apcsp:end --><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">working_in_python</span><span class="o">.</span><span class="n">show_copy_homework_button</span><span class="p">(</span><span class="s2">&quot;chap14.ipynb&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
 <!-- apcsp:begin type="note" chapter="14" -->
+</section>
+<section id="or-if-your-teacher-asks-save-your-homework-for-submission">
+<h3><span class="section-number">14.13.2. </span>OR, if your teacher asks, save your homework for submission<a class="headerlink" href="#or-if-your-teacher-asks-save-your-homework-for-submission" title="Link to this heading">#</a></h3>
+<p>Run the cell below. It writes two files into this same folder – <code class="docutils literal notranslate"><span class="pre">chap14-homework.ipynb</span></code>
+and <code class="docutils literal notranslate"><span class="pre">chap14-homework.md</span></code> – containing everything from “Homework” above, including
+whatever you wrote and ran. Submit those two files, not the whole chapter.</p>
+<!-- apcsp:end --><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">working_in_python</span><span class="o">.</span><span class="n">write_homework_files</span><span class="p">(</span><span class="s2">&quot;chap14.ipynb&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<!-- apcsp:begin type="note" chapter="14" -->
+<hr class="docutils" />
 <p><strong>Working in Python</strong> — modified by Eric Brown for a high school Computer Science Principles class. Source and modifications: <a class="reference external" href="https://github.com/porttack/working-in-python">github.com/porttack/working-in-python</a></p>
 <hr class="docutils" />
 <!-- apcsp:end -->
@@ -1370,6 +1745,22 @@ A way of developing programs with more careful planning that prototype and patch
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise">14.11.1. Exercise</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">14.11.2. Exercise</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">14.11.3. Exercise</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#homework">14.12. Homework</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-1-time-to-minutes">14.12.1. Problem 1: time_to_minutes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-2-format-time-12h">14.12.2. Problem 2: format_time_12h</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-3-rewind-a-modifier">14.12.3. Problem 3: rewind (a modifier)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-4-debug-add-hour">14.12.4. Problem 4: debug add_hour</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-5-seconds-to-hms">14.12.5. Problem 5: seconds_to_hms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-6-time-to-dict">14.12.6. Problem 6: time_to_dict</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-7-reflection">14.12.7. Problem 7: reflection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-check">14.12.8. Time check</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extra-credit-the-halfway-time">14.13. Extra credit: the halfway time</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finished-copy-your-work">14.13.1. Finished? Copy your work</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#or-if-your-teacher-asks-save-your-homework-for-submission">14.13.2. OR, if your teacher asks, save your homework for submission</a></li>
 </ul>
 </li>
 </ul>
