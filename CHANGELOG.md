@@ -5,6 +5,28 @@ For a generated, per-exercise breakdown, see `CHANGELOG_DETAIL.md`.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-12-01 — chapters 14-17 get the JupyterLite copy, chapter chrome and a Homework section
+
+### Added
+- Chapters 14 (Classes and Functions), 15 (Classes and Methods), 16 (Classes and Objects)
+  and 17 (Inheritance) are now in the JupyterLite lab (`Chapter14-...` to `Chapter17-...`)
+  and have the same chrome as chapters 1-13: link bar, embedded live pane (with its
+  `CELL_PATCHES` entry, derived from chap13's in `tools/build_jupyterlite_content.py`),
+  "Copy your work" and "save your homework" buttons, and the attribution rule.
+  chap14 ships `structshape.py` and chap16 ships `jupyturtle.py` so their downloads work
+  under Pyodide.
+- Each of the four has a `## Homework` section in the chapter 7-13 shape: five problems
+  (chapter 14: seven, all required, including `seconds_to_hms` (a list or tuple) and `time_to_dict` (a dict); the others choose 1 or 2, then 3-5: a function or method, a debugging problem, a reflection), a
+  time check and half a point of extra credit. Every doctest was run against the real
+  chapter code: each stub fails, each solution passes, and common wrong answers (a
+  shallow `copy` for `Rectangle.moved`, a modifier that returns a new object) fail.
+  Nothing in them needs chapters 11-13; chapter 17's own text uses tuples (chapter 11).
+
+### Changed
+- Chapters 14-17: every example function now has a docstring, so `enable_docstring_reminders` stays quiet. Chapter 14 gained a mutable/immutable/tuple explanation, a plain definition of modifier next to pure function, and a note that `divmod` returns a tuple that gets unpacked (chapter 16 and 17 got one sentence each about tuples).
+- Chapters 14-19 were "independent study, out of scope" for chrome. Chapters 14-17 are now
+  in scope; 18-19 are not. `projector/chap14-17.ipynb` regenerated.
+
 ## 2026-10-07 — chapters 1-3 Homework: solution cells restored, Problem 4 (ch. 1) and Problem 1 (ch. 2) de-vagued, ch. 2 Problem 2 trimmed for a Math-1-only audience
 
 ### Added

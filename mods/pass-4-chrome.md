@@ -78,7 +78,7 @@ post-exam) — chrome now covers both of those tiers, deliberately, not just the
    `pg43.txt` (Dr. Jekyll and Mr. Hyde) directly from Project Gutenberg via `download()`, now
    vendored at the repo root the same way `pg345.txt`/`pg1184.txt` already were; chap13 needed
    `photos.zip`, which was already vendored. See `AUDIT.md`.
-4. **Chapters 14–19** — out of scope entirely. Confirm this hasn't drifted (a chapter moving
+4. **Chapters 14–17** — done 2026-12-01 (the user needed chapter 14 that day): `CHAPTERS` entries, chrome, Homework (see `CHANGELOG.md`). **Chapters 18–19** — out of scope entirely. Confirm this hasn't drifted (a chapter moving
    tiers in `CHAPTER_MANIFEST.md`, or a further chrome-scope decision, would change it) before
    skipping them.
 

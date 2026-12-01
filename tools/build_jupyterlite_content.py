@@ -91,6 +91,14 @@ CHAPTERS = {
     # chap13 downloads photos.zip (the images used for the file/database
     # examples) the same way.
     "chap13.ipynb": ["working_in_python_v2.py", "diagram.py", "photos.zip", "words.txt"],
+    # chap14-17 (added 2026-12-01, the user: "I need chapter 14 today", with 15-17
+    # at the same time) were "independent study" with no JupyterLite copy until
+    # now. chap14 downloads structshape.py in its Debugging section; chap16
+    # downloads jupyturtle.py for its Line/Rectangle drawing cells.
+    "chap14.ipynb": ["working_in_python_v2.py", "diagram.py", "structshape.py"],
+    "chap15.ipynb": ["working_in_python_v2.py", "diagram.py"],
+    "chap16.ipynb": ["working_in_python_v2.py", "diagram.py", "jupyturtle.py"],
+    "chap17.ipynb": ["working_in_python_v2.py", "diagram.py"],
     # Interlude, not a numbered Think Python chapter -- positioned after
     # chapter 19 in both jb/_toc.yml and this lab's file browser (moved there
     # 2026-09-13; see CHAPTER_MANIFEST.md and AUDIT.md). Only downloads
@@ -1214,6 +1222,26 @@ CELL_PATCHES = {
         ),
     },
 }
+
+# chap14-17 get the same self-embedding-pane patch as every other chapter. Rather
+# than paste the 60-line key four more times, derive each one from chap13's pane
+# patch (its first key), swapping the chapter number and the lab file name. The
+# pane cell in chapters/chapNN.ipynb is built the same way, so the key matches
+# byte for byte; `make check` and the Step 5 assertion in mods/pass-4-chrome.md
+# confirm it.
+_PANE_PATCH_SOURCE = next(iter(CELL_PATCHES["chap13.ipynb"]))
+_PANE_PATCH_VALUE = CELL_PATCHES["chap13.ipynb"][_PANE_PATCH_SOURCE]
+for _num in (14, 15, 16, 17):
+    _name = f"chap{_num}.ipynb"
+    _lab_name = CONTENT_NAMES[_name]["name"]
+    CELL_PATCHES[_name] = {
+        tuple(
+            line.replace("chap13", f"chap{_num}")
+            .replace('chapter="13"', f'chapter="{_num}"')
+            .replace("Chapter13-Files-and-Databases.ipynb", _lab_name)
+            for line in _PANE_PATCH_SOURCE
+        ): _PANE_PATCH_VALUE
+    }
 CONTENT_DIR = ROOT / "jupyterlite" / "content"
 # A CHAPTERS entry ships its blanked live-instruction copy (built by
 # tools/build_blanks.py into projector/ -- see CLAUDE.md) only if
