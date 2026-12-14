@@ -104,3 +104,5 @@ parts:
       title: CSTA 2026 Standards Reference
     - url: https://learn.porttack.com/standards/ca-ict-anchor-standards-reference.html
       title: CA ICT & Anchor Standards Reference
+    - file: privacy
+      title: Privacy Policy
